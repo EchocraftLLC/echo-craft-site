@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster Maker · Cue · Echocraft Photography</title>
+<link rel="icon" type="image/png" href="../../images/logo-icon.png">
+<link rel="canonical" href="https://echocraftllc.com/cue/poster/">
+<meta name="description" content="Free poster maker by Echocraft Photography: cut out the person in your photo and turn it into a bold text poster, right in your browser.">
+<script src="../../js/cue-switch.js"></script>
+<script>if (window.CUE_ON === false) location.replace("../../index.html");</script>
+<script>window.CUE_POSTER_SITE = { back: "../" };</script>
+
+<meta name="claude:search" content="A free poster maker for photos. Pick a picture, the page cuts out the person in the browser, then you choose a look such as big text behind the person, a photo inside the letters, a half-and-half black and white text mask, a motion streak or a red halftone print, type a word and save the poster as a PNG. Dark editor layout with a live preview and style thumbnails; works on iPad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a print shop at night, quick and confident, nothing to read twice.
+   IDEA: the paste-up table: the poster sits on the board, tools beside it.
+   PICTURE: the live poster itself, big, draggable, with style proofs below.
+   COLOUR and TYPE: near-black board, one sun-yellow accent, Anton for display.
+   LAYOUT: poster left and tools right on wide screens; stacked on iPad portrait. */
+:root{color-scheme:dark;--bg:#111113;--panel:#1b1b1f;--line:#2c2c32;--ink:#f2f2f0;--dim:#a3a3a8;--acc:#f0d544;--accInk:#16150f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.top{padding:22px max(4vw,16px) 6px;max-width:1240px;margin:auto;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font:400 clamp(32px,5vw,44px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em}
+.top p{margin:0;color:var(--dim)}
+.back{flex-basis:100%;color:var(--acc);font-weight:600;text-decoration:none;min-height:32px}.back[hidden]{display:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:auto;padding:12px max(4vw,16px) 40px;align-items:start}
+.stage{position:sticky;top:12px}
+.frame{position:relative;display:flex;justify-content:center;background:repeating-conic-gradient(#1a1a1d 0 25%,#151517 0 50%) 0 0/24px 24px;border-radius:14px;padding:12px}
+#cv{display:block;touch-action:none;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.55);cursor:grab;background:#222}
+#busy{position:absolute;inset:12px;display:grid;place-items:center;background:rgba(10,10,12,.72);border-radius:6px;text-align:center;padding:20px;font-weight:600}
+#busy[hidden]{display:none}
+.spin{width:36px;height:36px;border:4px solid #444;border-top-color:var(--acc);border-radius:50%;margin:0 auto 12px;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.hint{color:var(--dim);font-size:14px;text-align:center;margin:8px 0 0}
+.panel{display:grid;gap:14px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:17px;margin:0 0 10px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#26262b;color:var(--ink);font:600 16px/1 inherit;cursor:pointer}
+.btn:focus-visible,.seg button:focus-visible,.sty:focus-visible,.sw:focus-visible,input:focus-visible,.paste:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.big{width:100%;min-height:54px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.status{color:var(--dim);font-size:14px;margin:10px 0 0}
+.status.warn{color:#ffb4a8}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+ol{margin:6px 0;padding-left:20px;color:var(--dim);font-size:15px}
+.paste{flex:1 1 160px;min-height:44px;border:1px dashed #55555d;border-radius:12px;padding:10px 12px;color:var(--dim);font-size:15px}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sty{background:#232327;border:2px solid transparent;border-radius:12px;padding:6px;color:var(--ink);font:600 14px/1.2 inherit;cursor:pointer;display:grid;gap:6px;text-align:center}
+.sty canvas{width:100%;height:auto;border-radius:6px;display:block;background:#333}
+.sty[aria-pressed=true]{border-color:var(--acc)}
+label.f{display:block;font-size:14px;color:var(--dim);margin-bottom:10px}
+input[type=text]{display:block;width:100%;margin-top:4px;min-height:46px;font-size:18px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#111114;color:var(--ink)}
+input[type=range]{width:100%;margin-top:6px;accent-color:var(--acc);height:32px}
+.pals{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid #000;cursor:pointer;position:relative;overflow:hidden;padding:0}
+.sw i{position:absolute;inset:50% 0 0 50%}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button{flex:1 1 auto;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#232327;color:var(--ink);font:600 14px/1.2 inherit;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#111}
+.seg button:disabled{opacity:.4}
+.tip{font-size:13px;color:var(--dim);margin:-4px 0 10px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px;z-index:5}
+.sheet[hidden]{display:none}
+.card{background:var(--panel);border-radius:16px;padding:16px;max-width:560px;width:100%;text-align:center;max-height:100%;overflow:auto}
+.card img{max-width:100%;max-height:62vh;border-radius:6px;-webkit-touch-callout:default;user-select:auto}
+.card p{margin:12px 0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+@media(max-width:420px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><a class="back" id="backLink" href="../" hidden>&larr; Back to Cue</a><h1>Poster maker</h1><p>Pick a photo, choose a look, type your word, save it to Photos.</p></header>
+<main class="wrap">
+  <section class="stage">
+    <div class="frame" id="frame"><canvas id="cv" width="1080" height="1350" aria-label="Poster preview"></canvas>
+      <div id="busy" hidden><div><div class="spin"></div><div id="busyTxt">Cutting out the person…</div></div></div></div>
+    <p class="hint">Drag the poster to move the person. Pinch or use the slider to resize.</p>
+  </section>
+  <section class="panel">
+    <div class="grp">
+      <h2>1. Photo</h2>
+      <label class="btn primary">Choose photo<input type="file" id="fPhoto" accept="image/*" hidden></label>
+      <p id="status" class="status">Showing a sample figure. Your photos stay on this device; nothing is uploaded.</p>
+      <details>
+        <summary>Sharper edges with iPad's Lift Subject</summary>
+        <ol>
+          <li>Open the photo in the Photos app and press and hold the person until they glow.</li>
+          <li>Tap Share, then Save Image. Or tap Copy and paste it in the box below.</li>
+          <li>Add that cutout here. The poster will use a plain backdrop.</li>
+        </ol>
+        <div class="row">
+          <label class="btn">Add cutout<input type="file" id="fCut" accept="image/*" hidden></label>
+          <div id="pasteBox" class="paste" contenteditable="true" role="textbox" aria-label="Paste a cutout here">Tap here, then Paste</div>
+        </div>
+      </details>
+    </div>
+    <div class="grp"><h2>2. Look</h2><div id="styles" class="styles"></div></div>
+    <div class="grp">
+      <h2>3. Words</h2>
+      <label class="f">Big word<input type="text" id="word" maxlength="40" autocomplete="off" autocapitalize="characters"></label>
+      <p class="tip">In Cut-in and Half &amp; half, each space starts a new line.</p>
+      <label class="f">Small line (optional)<input type="text" id="tag" maxlength="60" autocomplete="off"></label>
+    </div>
+    <div class="grp">
+      <h2>4. Finish</h2>
+      <div id="pals" class="pals" role="group" aria-label="Colors"></div>
+      <div class="seg" id="bgSeg"><button data-bg="studio">Plain backdrop</button><button data-bg="photo">Photo background</button></div>
+      <div class="seg" id="fmtSeg"><button data-f="p">Portrait 4:5</button><button data-f="s">Square</button><button data-f="t">Story 9:16</button></div>
+      <label class="f">Person size<input type="range" id="size" min="0.4" max="2" step="0.01" value="1"></label>
+      <button class="btn" id="reset">Re-center person</button>
+    </div>
+    <button class="btn primary big" id="save">Save poster</button>
+  </section>
+</main>
+<div id="sheet" class="sheet" hidden><div class="card">
+  <img id="outImg" alt="Your finished poster">
+  <p>Press and hold the poster, then tap <b>Save to Photos</b>.</p>
+  <div class="row" style="justify-content:center"><button class="btn" id="fileSave" hidden>Save as file</button><button class="btn primary" id="closeSheet">Done</button></div>
+  <p id="saveMsg" class="status"></p>
+</div></div>
+<script>
+{
+const F = "Anton, Impact, 'Arial Narrow Bold', sans-serif";
+const $ = id => document.getElementById(id);
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const FMT = { p: [1080, 1350], s: [1080, 1080], t: [1080, 1920] };
+const PALS = [
+  { id: 'red', bg: '#f1f0ee', bg2: '#c4c3c0', accent: '#d4241c', ink: '#151515', light: '#f4ddd2' },
+  { id: 'sun', bg: '#f0d544', bg2: '#d4b425', accent: '#4560e6', ink: '#151515', light: '#fff4c2' },
+  { id: 'ink', bg: '#1c1c1e', bg2: '#050505', accent: '#f5f5f5', ink: '#bdbdbd', light: '#e8e8e8' },
+  { id: 'ember', bg: '#d8261c', bg2: '#8f130c', accent: '#f08a7c', ink: '#1a0807', light: '#f6c9bd' },
+  { id: 'stone', bg: '#d8d8d6', bg2: '#8a8a88', accent: '#262626', ink: '#3a3a3a', light: '#efefef' },
+  { id: 'tangerine', bg: '#e9772b', bg2: '#b04d10', accent: '#141414', ink: '#2b1405', light: '#ffe2c9' },
+  { id: 'pine', bg: '#123f3a', bg2: '#06201d', accent: '#a6f0cc', ink: '#d7efe5', light: '#d9f7e8' }
+];
+const STYLES = [
+  { id: 'behind', name: 'Front & center', pal: 'red' },
+  { id: 'stack', name: 'Totem', pal: 'stone' },
+  { id: 'inside', name: 'Cut-in', pal: 'sun' },
+  { id: 'split', name: 'Half & half', pal: 'ink' },
+  { id: 'streak', name: 'Speed', pal: 'stone' },
+  { id: 'print', name: 'Print', pal: 'ember' }
+];
+const S = { fmt: 'p', style: 'behind', pal: 'red', bg: 'studio', size: 1, dx: 0, dy: 0, word: 'KEEP GOING', tag: 'Built one day at a time', src: null, cut: null, box: null, full: false, mode: 'demo', v: {} };
+let capR = 0.74;
+
+/* ---------- sample figure so the tool opens mid-use ---------- */
+function demo() {
+  const w = 800, h = 1000, c = mk(w, h), x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 150, 0, h); g.addColorStop(0, '#8a8580'); g.addColorStop(1, '#2e2c2a');
+  x.fillStyle = g;
+  x.beginPath(); x.ellipse(400, 300, 112, 140, 0, 0, Math.PI * 2); x.fill();
+  x.fillRect(352, 400, 96, 110);
+  x.beginPath(); x.moveTo(140, h); x.bezierCurveTo(130, 640, 190, 520, 400, 500); x.bezierCurveTo(610, 520, 670, 640, 660, h); x.closePath(); x.fill();
+  const s = mk(w, h), sx = s.getContext('2d');
+  const bg = sx.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#6d8aa0'); bg.addColorStop(1, '#d7c2ae');
+  sx.fillStyle = bg; sx.fillRect(0, 0, w, h); sx.drawImage(c, 0, 0);
+  setSubject(s, c, 'demo');
+}
+
+function bbox(c) {
+  const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y += 3) for (let i = 0; i < W; i += 3) {
+    if (d[(y * W + i) * 4 + 3] > 60) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return { x: 0, y: 0, w: W, h: H };
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+function setSubject(src, cut, mode) {
+  S.src = src; S.cut = cut; S.mode = mode; S.v = {};
+  S.box = bbox(cut); S.full = S.box.y + S.box.h < cut.height * 0.96;
+  S.dx = 0; S.dy = 0; S.size = 1; $('size').value = 1;
+  if (!src && S.bg === 'photo') S.bg = 'studio';
+  syncSegs(); draw(true);
+}
+
+/* ---------- pixel variants (no ctx.filter: older iPad Safari lacks it) ---------- */
+function gray(img) {
+  const c = mk(img.width, img.height), x = c.getContext('2d'); x.drawImage(img, 0, 0);
+  const id = x.getImageData(0, 0, c.width, c.height), d = id.data;
+  for (let i = 0; i < d.length; i += 4) {
+    let l = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; l = (l - 128) * 1.28 + 132;
+    l = l < 0 ? 0 : l > 255 ? 255 : l; d[i] = d[i + 1] = d[i + 2] = l;
+  }
+  x.putImageData(id, 0, 0); return c;
+}
+function halftone(cut, P) {
+  const g = gray(cut), gd = g.getContext('2d').getImageData(0, 0, g.width, g.height).data;
+  const c = mk(cut.width, cut.height), x = c.getContext('2d');
+  x.fillStyle = P.light; x.fillRect(0, 0, c.width, c.height);
+  const st = Math.max(4, Math.round(S.box.h / 95)); x.fillStyle = P.ink;
+  for (let y = 0; y < c.height; y += st) for (let i = (y / st) % 2 ? st / 2 : 0; i < c.width; i += st) {
+    const k = (Math.min(c.height - 1, y) * c.width + Math.min(c.width - 1, Math.round(i))) * 4;
+    if (gd[k + 3] < 20) continue;
+    const r = st * .68 * Math.sqrt(1 - gd[k] / 255);
+    if (r > .4) { x.beginPath(); x.arc(i, y, r, 0, 6.2832); x.fill(); }
+  }
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(cut, 0, 0); return c;
+}
+function V(name) {
+  const key = name + (name === 'tone' ? S.pal : '');
+  if (!S.v[key]) S.v[key] = name === 'gray' ? gray(S.cut) : name === 'grayPhoto' ? gray(S.src) : halftone(S.cut, pal());
+  return S.v[key];
+}
+
+/* ---------- drawing helpers ---------- */
+const pal = () => PALS.find(p => p.id === S.pal) || PALS[0];
+const offs = {};
+function off(W, H, n) { const k = W + 'x' + H + n; const c = offs[k] || (offs[k] = mk(W, H)); const x = c.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, W, H); return x; }
+const grainTile = (() => { const c = mk(160, 160), x = c.getContext('2d'), d = x.createImageData(160, 160); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return c; })();
+function grain(ctx, W, H, a) { ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(grainTile, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function photoBg() { return S.bg === 'photo' && S.src; }
+function T(W, H) {
+  const k = W / 1080, b = S.box;
+  if (photoBg()) { const sc = Math.max(W / S.src.width, H / S.src.height) * S.size; return { sc, x: (W - S.src.width * sc) / 2 + S.dx * k, y: (H - S.src.height * sc) / 2 + S.dy * k }; }
+  const sc = Math.min(H * (S.full ? .8 : .78) / b.h, W * .92 / b.w) * S.size;
+  const bottom = S.full ? H * .94 : H;
+  return { sc, x: W / 2 - (b.x + b.w / 2) * sc + S.dx * k, y: bottom - (b.y + b.h) * sc + S.dy * k };
+}
+const put = (ctx, img, t, ox = 0) => (ctx.imageSmoothingQuality = 'high', ctx.drawImage(img, t.x + ox, t.y, img.width * t.sc, img.height * t.sc));
+function studio(ctx, W, H, P) { const g = ctx.createRadialGradient(W / 2, H * .42, W * .05, W / 2, H * .5, Math.max(W, H) * .75); g.addColorStop(0, P.bg); g.addColorStop(1, P.bg2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+function fit(ctx, t, maxW) { ctx.font = `100px ${F}`; return 100 * maxW / Math.max(1, ctx.measureText(t).width); }
+function block(ctx, lines, x0, y0, maxW, maxH, center, maxStretch = 1) {
+  const g = maxW * .025; let sz = lines.map(l => fit(ctx, l, maxW));
+  const sum = sz.reduce((a, s) => a + s * capR, 0), tot = sum + g * (lines.length - 1);
+  let vs = 1;
+  if (tot > maxH) { const f = (maxH - g * (lines.length - 1)) / sum; sz = sz.map(s => s * f); }
+  else vs = Math.min(maxStretch, (maxH - g * (lines.length - 1)) / sum);
+  let y = y0; const out = [];
+  lines.forEach((t, i) => { const s = sz[i], cap = s * capR * vs; ctx.font = `${s}px ${F}`; const w = ctx.measureText(t).width; out.push({ t, s, cap, vs, top: y, y: y + cap, x: center ? x0 + (maxW - w) / 2 : x0 }); y += cap + g; });
+  return out;
+}
+function drawBlock(ctx, bl, color) { ctx.fillStyle = color; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; for (const l of bl) { ctx.font = `${l.s}px ${F}`; ctx.save(); ctx.translate(l.x, l.y); ctx.scale(1, l.vs || 1); ctx.fillText(l.t, 0, 0); ctx.restore(); } }
+function tagText(ctx, t, x, y, size, color, align = 'left') { if (!t) return; ctx.font = `600 ${size}px Oswald, 'Arial Narrow', sans-serif`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillText(t.toUpperCase(), x, y); ctx.textAlign = 'left'; }
+const words = () => (S.word.trim() || 'YOUR WORD').toUpperCase();
+
+/* ---------- the looks ---------- */
+const R = {
+  behind(ctx, W, H, P, t, k) {
+    if (photoBg()) put(ctx, S.src, t); else studio(ctx, W, H, P);
+    const b = S.box;
+    if (!photoBg() && S.full) { const fx = t.x + (b.x + b.w / 2) * t.sc, fy = t.y + (b.y + b.h) * t.sc, rx = b.w * t.sc * .55; const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, rx); g.addColorStop(0, 'rgba(0,0,0,.32)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.save(); ctx.translate(fx, fy); ctx.scale(1, .12); ctx.translate(-fx, -fy); ctx.fillStyle = g; ctx.fillRect(fx - rx, fy - rx, rx * 2, rx * 2); ctx.restore(); }
+    const w = words(), s = Math.min(fit(ctx, w, W * .94), H * .34 / capR), cap = s * capR;
+    ctx.save(); ctx.translate(W / 2, H * .46); ctx.rotate(-.09);
+    ctx.font = `${s}px ${F}`; const tw = ctx.measureText(w).width;
+    ctx.fillStyle = P.accent; ctx.textAlign = 'center'; ctx.fillText(w, 0, cap / 2);
+    tagText(ctx, S.tag, tw / 2 - 6 * k, -cap / 2 - 16 * k, Math.max(22 * k, cap * .14), P.ink, 'right');
+    ctx.restore();
+    put(ctx, S.cut, t);
+  },
+  stack(ctx, W, H, P, t, k) {
+    if (photoBg()) put(ctx, S.src, t); else studio(ctx, W, H, P);
+    const w = words(), L = [...w.replace(/\s+/g, '')].slice(0, 12), b = S.box;
+    const cx = Math.min(W * .8, Math.max(W * .2, t.x + (b.x + b.w / 2) * t.sc));
+    ctx.save(); ctx.translate(W * .94, H / 2); ctx.rotate(Math.PI / 2); ctx.font = `${H * .16}px ${F}`; ctx.textAlign = 'center'; ctx.globalAlpha = .22; ctx.strokeStyle = P.accent; ctx.lineWidth = 3 * k; ctx.strokeText(w, 0, H * .06); ctx.restore();
+    const g = H * .012, cap = Math.min((H * .88 - g * (L.length - 1)) / L.length, W * .42 * 1.15), s = cap / capR;
+    const y0 = (H - (cap * L.length + g * (L.length - 1))) / 2;
+    ctx.font = `${s}px ${F}`; const mw = Math.max(...L.map(c => ctx.measureText(c).width)), hs = Math.min(2.4, Math.max(1, W * .24 / mw));
+    const letter = (i) => { ctx.save(); ctx.font = `${s}px ${F}`; ctx.textAlign = 'center'; ctx.fillStyle = P.accent; ctx.translate(cx, y0 + i * (cap + g) + cap); ctx.scale(hs, 1); ctx.fillText(L[i], 0, 0); ctx.restore(); };
+    L.forEach((_, i) => { if (i % 2 === 0) letter(i); });
+    put(ctx, S.cut, t);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 18 * k; ctx.shadowOffsetY = 6 * k;
+    L.forEach((_, i) => { if (i % 2) letter(i); }); ctx.restore();
+    ctx.save(); ctx.strokeStyle = P.accent; ctx.lineWidth = 3 * k; ctx.font = `${s}px ${F}`; ctx.textAlign = 'center';
+    L.forEach((c, i) => { if (i % 2 === 0) { ctx.save(); ctx.translate(cx, y0 + i * (cap + g) + cap); ctx.scale(hs, 1); ctx.lineWidth = 3 * k / hs; ctx.strokeText(c, 0, 0); ctx.restore(); } }); ctx.restore();
+    ctx.textAlign = 'left';
+    tagText(ctx, S.tag, W / 2, H - 22 * k, 24 * k, P.ink, 'center');
+  },
+  inside(ctx, W, H, P, t, k) {
+    ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+    const lines = words().split(/\s+/).slice(0, 5);
+    const bl = block(ctx, lines, W * .07, H * .08, W * .86, H * .86, true, 1.5);
+    const last = bl[bl.length - 1], used = last.y - bl[0].top, shift = (H * .86 - used) / 2;
+    bl.forEach(l => { l.y += shift; l.top += shift; });
+    const L = off(W, H, 'a'); drawBlock(L, bl, P.accent);
+    L.globalCompositeOperation = 'source-atop'; photoBg() ? put(L, S.src, t) : put(L, S.cut, t);
+    ctx.drawImage(L.canvas, 0, 0);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, bl[0].y); ctx.clip(); put(ctx, S.cut, t); ctx.restore();
+    grain(ctx, W, H, .12);
+  },
+  split(ctx, W, H, P, t, k) {
+    ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+    const b = S.box, img = photoBg() ? V('grayPhoto') : V('gray'), cut = V('gray');
+    const sp = Math.min(W * .66, Math.max(W * .34, t.x + (b.x + b.w / 2) * t.sc));
+    ctx.save(); ctx.beginPath(); ctx.rect(sp, 0, W - sp, H); ctx.clip(); put(ctx, photoBg() ? img : cut, t); ctx.restore();
+    const lines = words().split(/\s+/).slice(0, 6);
+    const bl = block(ctx, lines, W * .06, H * .08, sp - W * .06 - 8 * k, H * .84, false, 2.6);
+    const L = off(W, H, 'a'); drawBlock(L, bl, P.accent);
+    L.globalCompositeOperation = 'source-atop'; put(L, img, t);
+    L.globalCompositeOperation = 'destination-in'; L.fillRect(0, 0, sp, H);
+    ctx.drawImage(L.canvas, 0, 0);
+    grain(ctx, W, H, .14);
+  },
+  streak(ctx, W, H, P, t, k) {
+    if (photoBg()) put(ctx, V('grayPhoto'), t); else studio(ctx, W, H, P);
+    const w = words().replace(/\s+/g, ' '), s = Math.min(fit(ctx, w, W * .86), H * .13 / capR), cap = s * capR;
+    ctx.font = `${s}px ${F}`; ctx.fillStyle = P.accent; ctx.globalAlpha = .9; ctx.fillText(w, W * .07, H * .05 + cap); ctx.globalAlpha = 1;
+    tagText(ctx, S.tag, W * .07 + 4 * k, H * .05 + cap + 40 * k, 26 * k, P.ink);
+    const g = V('gray'), b = S.box;
+    for (let i = 26; i >= 1; i--) { ctx.globalAlpha = .1 * (1 - i / 28); put(ctx, g, t, i * W * .012); }
+    ctx.globalAlpha = 1;
+    const cx = t.x + (b.x + b.w / 2) * t.sc, bw = b.w * t.sc;
+    const L = off(W, H, 'a'); put(L, g, t);
+    const gr = L.createLinearGradient(cx - bw * .05, 0, cx + bw * .5, 0); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    L.globalCompositeOperation = 'destination-in'; L.fillStyle = gr; L.fillRect(0, 0, W, H);
+    ctx.drawImage(L.canvas, 0, 0);
+    grain(ctx, W, H, .22);
+  },
+  print(ctx, W, H, P, t, k) {
+    ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+    const w = words().replace(/\s+/g, ' '), s = H / 6.2, cap = s * capR;
+    ctx.font = `${s}px ${F}`; ctx.fillStyle = P.accent;
+    for (let r = 0, y = cap * .9; y < H + cap; r++, y += cap * 1.1) { ctx.globalAlpha = r === 0 ? 1 : .55; ctx.fillText((w + '  ').repeat(4), r % 2 ? -s * .9 : W * .05, y); }
+    ctx.globalAlpha = 1;
+    put(ctx, V('tone'), t);
+    if (S.tag) { ctx.font = `600 ${28 * k}px Oswald, sans-serif`; const tw = ctx.measureText(S.tag.toUpperCase()).width; ctx.fillStyle = P.ink; ctx.fillRect(W * .06, H - 76 * k, tw + 28 * k, 46 * k); tagText(ctx, S.tag, W * .06 + 14 * k, H - 42 * k, 28 * k, P.light); }
+    grain(ctx, W, H, .18);
+  }
+};
+function render(ctx, W, H, style) {
+  ctx.save(); ctx.clearRect(0, 0, W, H);
+  try { R[style](ctx, W, H, pal(), T(W, H), W / 1080); } catch (e) { console.error(e); }
+  ctx.restore();
+}
+
+/* ---------- UI ---------- */
+const cv = $('cv'), cx = cv.getContext('2d'), frame = $('frame');
+const thumbs = {};
+$('styles').innerHTML = STYLES.map(s => `<button class="sty" data-s="${s.id}" aria-pressed="false"><canvas width="150" height="188"></canvas><span>${s.name}</span></button>`).join('');
+document.querySelectorAll('.sty').forEach(b => { thumbs[b.dataset.s] = b.querySelector('canvas'); b.onclick = () => { S.style = b.dataset.s; S.pal = STYLES.find(s => s.id === S.style).pal; syncSegs(); draw(true); }; });
+$('pals').innerHTML = PALS.map(p => `<button class="sw" data-p="${p.id}" aria-label="${p.id} colors" style="background:${p.bg}"><i style="background:${p.accent}"></i></button>`).join('');
+document.querySelectorAll('.sw').forEach(b => b.onclick = () => { S.pal = b.dataset.p; syncSegs(); draw(true); });
+document.querySelectorAll('#bgSeg button').forEach(b => b.onclick = () => { if (b.disabled) return; S.bg = b.dataset.bg; S.dx = S.dy = 0; syncSegs(); draw(true); });
+document.querySelectorAll('#fmtSeg button').forEach(b => b.onclick = () => { S.fmt = b.dataset.f; syncSegs(); draw(true); });
+function syncSegs() {
+  document.querySelectorAll('.sty').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.style));
+  document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === S.pal));
+  document.querySelectorAll('#bgSeg button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.bg === S.bg); if (b.dataset.bg === 'photo') b.disabled = !S.src || S.style === 'print'; });
+  document.querySelectorAll('#fmtSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === S.fmt));
+}
+$('word').value = S.word; $('tag').value = S.tag;
+$('word').oninput = e => { S.word = e.target.value; draw(true); };
+$('tag').oninput = e => { S.tag = e.target.value; draw(true); };
+$('size').oninput = e => { S.size = +e.target.value; draw(); };
+$('reset').onclick = () => { S.dx = S.dy = 0; S.size = 1; $('size').value = 1; draw(); };
+
+function sizeCanvas() {
+  const [W, H] = FMT[S.fmt]; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const wide = innerWidth > 900, aw = frame.clientWidth - 24, ah = innerHeight * (wide ? .82 : .56);
+  const sc = Math.min(aw / W, ah / H); cv.style.width = W * sc + 'px'; cv.style.height = H * sc + 'px';
+}
+let raf = 0, thumbT = 0;
+function draw(withThumbs) {
+  if (withThumbs) { clearTimeout(thumbT); thumbT = setTimeout(drawThumbs, 200); }
+  if (raf) return;
+  raf = requestAnimationFrame(() => { raf = 0; if (!S.cut) return; sizeCanvas(); render(cx, cv.width, cv.height, S.style); });
+}
+function drawThumbs() {
+  if (!S.cut) return; const [W, H] = FMT[S.fmt], tw = 150, th = Math.round(150 * H / W), keep = S.pal;
+  for (const s of STYLES) { const c = thumbs[s.id]; if (c.height !== th) c.height = th; if (S.style !== s.id) S.pal = s.pal; render(c.getContext('2d'), tw, th, s.id); S.pal = keep; }
+}
+new ResizeObserver(() => draw()).observe(frame);
+
+/* drag + pinch */
+const ptr = new Map();
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+cv.addEventListener('pointermove', e => {
+  const p = ptr.get(e.pointerId); if (!p) return;
+  const r = 1080 / cv.clientWidth;
+  if (ptr.size === 1) { S.dx += (e.clientX - p.x) * r; S.dy += (e.clientY - p.y) * r; }
+  else if (ptr.size === 2) {
+    const o = [...ptr.entries()].find(([id]) => id !== e.pointerId)[1];
+    const d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y);
+    if (d0 > 10) { S.size = Math.min(2, Math.max(.4, S.size * d1 / d0)); $('size').value = S.size; }
+  }
+  p.x = e.clientX; p.y = e.clientY; draw();
+});
+['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, e => ptr.delete(e.pointerId)));
+
+/* ---------- loading images ---------- */
+const status = (t, warn) => { const s = $('status'); s.textContent = t; s.className = 'status' + (warn ? ' warn' : ''); };
+const busy = (t) => { $('busy').hidden = !t; if (t) $('busyTxt').textContent = t; };
+function loadImg(file) {
+  return new Promise((ok, no) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = () => { URL.revokeObjectURL(u); no(new Error('That file could not be opened as a picture.')); }; i.src = u; });
+}
+function toCanvas(img, max) { const sc = Math.min(1, max / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height)); const c = mk((img.naturalWidth || img.width) * sc, (img.naturalHeight || img.height) * sc), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height); return c; }
+function hasAlpha(c) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0, t = 0; for (let i = 3; i < d.length; i += 4 * 37) { t++; if (d[i] < 200) n++; } return n / t > .04; }
+
+let segP = null;
+async function modelBytes(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error('model ' + r.status);
+  const t = (await r.text()).trim(), bin = atob(t), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+function getSeg() {
+  if (!segP) segP = (async () => {
+    const base = new URL('mp/', location.href).href;
+    const v = await import(base + 'vision_bundle.mjs');
+    const fs = await v.FilesetResolver.forVisionTasks(base + 'wasm');
+    return v.ImageSegmenter.createFromOptions(fs, { baseOptions: { modelAssetBuffer: await modelBytes(base + 'selfie_multiclass.b64.txt'), delegate: 'CPU' }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true });
+  })();
+  segP.catch(() => { segP = null; });
+  return segP;
+}
+/* person probability for one region of the photo, as a canvas whose alpha is the probability */
+function probe(seg, src, rx, ry, rw, rh) {
+  const sc = 512 / Math.max(rw, rh), sm = mk(rw * sc, rh * sc), sx = sm.getContext('2d');
+  sx.imageSmoothingQuality = 'high'; sx.drawImage(src, rx, ry, rw, rh, 0, 0, sm.width, sm.height);
+  const res = seg.segment(sm), m = res.confidenceMasks[0], f = m.getAsFloat32Array(), mw = m.width, mh = m.height;
+  const mc = mk(mw, mh), mx = mc.getContext('2d'), id = mx.createImageData(mw, mh);
+  for (let i = 0; i < f.length; i++) id.data[i * 4 + 3] = (1 - f[i]) * 255;
+  mx.putImageData(id, 0, 0); res.close && res.close();
+  return mc;
+}
+/* running-sum box blur, radius r, on a w*h float array */
+function boxF(a, w, h, r) {
+  const t = new Float32Array(a.length), o = new Float32Array(a.length);
+  for (let y = 0; y < h; y++) { const row = y * w; let s = 0, n = 0;
+    for (let x = 0; x < Math.min(r, w); x++) { s += a[row + x]; n++; }
+    for (let x = 0; x < w; x++) { if (x + r < w) { s += a[row + x + r]; n++; } if (x - r - 1 >= 0) { s -= a[row + x - r - 1]; n--; } t[row + x] = s / n; } }
+  for (let x = 0; x < w; x++) { let s = 0, n = 0;
+    for (let y = 0; y < Math.min(r, h); y++) { s += t[y * w + x]; n++; }
+    for (let y = 0; y < h; y++) { if (y + r < h) { s += t[(y + r) * w + x]; n++; } if (y - r - 1 >= 0) { s -= t[(y - r - 1) * w + x]; n--; } o[y * w + x] = s / n; } }
+  return o;
+}
+/* edge-aware refinement: a guided filter steered by the photo itself, so the mask snaps to real edges */
+function refine(I, p, w, h) {
+  const n = w * h, r = Math.max(3, Math.round(Math.max(w, h) / 220)), eps = .0016;
+  const II = new Float32Array(n), IP = new Float32Array(n);
+  for (let i = 0; i < n; i++) { II[i] = I[i] * I[i]; IP[i] = I[i] * p[i]; }
+  const mI = boxF(I, w, h, r), mP = boxF(p, w, h, r), mII = boxF(II, w, h, r), mIP = boxF(IP, w, h, r);
+  for (let i = 0; i < n; i++) { const v = mII[i] - mI[i] * mI[i], c = mIP[i] - mI[i] * mP[i], A = c / (v + eps); II[i] = A; IP[i] = mP[i] - A * mI[i]; }
+  const mA = boxF(II, w, h, r), mB = boxF(IP, w, h, r), q = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let v = (mA[i] * I[i] + mB[i] - .28) / .44; v = v < 0 ? 0 : v > 1 ? 1 : v; q[i] = v * v * (3 - 2 * v); }
+  return q;
+}
+async function cutOut(src) {
+  const seg = await getSeg(), W = src.width, H = src.height;
+  /* pass 1: the whole photo, to find where the person is */
+  const m1 = probe(seg, src, 0, 0, W, H), d1 = m1.getContext('2d').getImageData(0, 0, m1.width, m1.height).data;
+  let x0 = m1.width, y0 = m1.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < m1.height; y++) for (let x = 0; x < m1.width; x++) if (d1[(y * m1.width + x) * 4 + 3] > 110) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  let rx = 0, ry = 0, rw = W, rh = H;
+  if (x1 > 0) {
+    const f = W / m1.width, bw = (x1 - x0 + 1) * f, bh = (y1 - y0 + 1) * f;
+    rx = Math.max(0, Math.floor(x0 * f - bw * .1)); ry = Math.max(0, Math.floor(y0 * f - bh * .1));
+    rw = Math.min(W, Math.ceil((x1 + 1) * f + bw * .1)) - rx; rh = Math.min(H, Math.ceil((y1 + 1) * f + bh * .08)) - ry;
+  }
+  /* pass 2: a close-up of just the person, so the model spends its detail on them */
+  const m2 = probe(seg, src, rx, ry, rw, rh);
+  /* refine at up to 1280px inside that region */
+  const ws = Math.min(1, 1280 / Math.max(rw, rh)), ww = Math.max(1, Math.round(rw * ws)), wh = Math.max(1, Math.round(rh * ws));
+  const g = mk(ww, wh), gx = g.getContext('2d'); gx.imageSmoothingQuality = 'high'; gx.drawImage(src, rx, ry, rw, rh, 0, 0, ww, wh);
+  const gd = gx.getImageData(0, 0, ww, wh).data;
+  const pc = mk(ww, wh), px = pc.getContext('2d'); px.imageSmoothingQuality = 'high'; px.drawImage(m2, 0, 0, ww, wh);
+  const pd = px.getImageData(0, 0, ww, wh);
+  const n = ww * wh, I = new Float32Array(n), P = new Float32Array(n);
+  for (let i = 0; i < n; i++) { I[i] = (gd[i * 4] * .3 + gd[i * 4 + 1] * .59 + gd[i * 4 + 2] * .11) / 255; P[i] = pd.data[i * 4 + 3] / 255; }
+  const q = refine(I, P, ww, wh);
+  for (let i = 0; i < n; i++) pd.data[i * 4 + 3] = q[i] * 255;
+  px.putImageData(pd, 0, 0);
+  const cut = mk(W, H), cx2 = cut.getContext('2d');
+  cx2.drawImage(src, 0, 0); cx2.globalCompositeOperation = 'destination-in'; cx2.imageSmoothingQuality = 'high'; cx2.drawImage(pc, rx, ry, rw, rh);
+  return cut;
+}
+async function usePhoto(file) {
+  let src;
+  try { src = toCanvas(await loadImg(file), 2048); } catch (e) { status(e.message, true); return; }
+  if (hasAlpha(src)) return useCutout(src);
+  busy(segP ? 'Cutting out the person…' : 'Getting the cutout tool ready. The first time takes a moment (about 30 MB).');
+  try {
+    await new Promise(r => setTimeout(r, 30));
+    const cut = await cutOut(src);
+    S.bg = 'studio'; setSubject(src, cut, 'auto');
+    status('Person cut out. If the edges look rough, try Lift Subject below.');
+  } catch (e) {
+    console.error(e);
+    status('The automatic cutout could not run here. Use Lift Subject below to make the cutout instead.', true);
+  } finally { busy(''); }
+}
+function useCutout(c) {
+  S.bg = 'studio'; setSubject(null, c, 'cutout');
+  status('Using your cutout on a plain backdrop.');
+}
+$('fPhoto').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) usePhoto(f); };
+$('fCut').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const c = toCanvas(await loadImg(f), 2048); if (!hasAlpha(c)) status('That picture has no see-through background, so it was cut out automatically instead.', true), usePhoto(f); else useCutout(c); } catch (er) { status(er.message, true); }
+};
+document.addEventListener('paste', async e => {
+  const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
+  e.preventDefault(); $('pasteBox').textContent = 'Tap here, then Paste';
+  if (!it) { status('Nothing to paste. Copy the lifted subject in Photos first.', true); return; }
+  usePhoto(it.getAsFile());
+});
+
+/* ---------- save ---------- */
+let dl = null, lastBlob = null, lastUrl = '';
+(async () => { try { dl = await window.claude?.use?.('downloads'); } catch (e) { dl = null; } })();
+$('save').onclick = () => {
+  const big = mk(cv.width * 2, cv.height * 2), bx = big.getContext('2d'); bx.imageSmoothingQuality = 'high';
+  render(bx, big.width, big.height, S.style);
+  big.toBlob(b => {
+    if (!b) return; lastBlob = b; if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = URL.createObjectURL(b);
+    $('outImg').src = lastUrl; $('fileSave').hidden = !dl && !SITE; $('saveMsg').textContent = ''; $('sheet').hidden = false;
+  }, 'image/png');
+};
+const SITE = window.CUE_POSTER_SITE || null;
+if (SITE) { $('backLink').hidden = false; $('backLink').href = SITE.back || '../'; }
+$('fileSave').onclick = async () => {
+  const name = 'poster-' + (words().replace(/[^A-Z0-9]+/g, '-').toLowerCase() || 'art') + '.png';
+  if (!dl) { const a = document.createElement('a'); a.href = lastUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove(); return; }
+  try { await dl.save({ filename: name, data: lastBlob }); $('saveMsg').textContent = 'Saved.'; }
+  catch (e) { $('saveMsg').textContent = e && e.code === 'declined' ? 'Not saved.' : 'Saving a file is not available here. Press and hold the poster instead.'; }
+};
+$('closeSheet').onclick = () => { $('sheet').hidden = true; };
+
+/* ---------- start ---------- */
+syncSegs();
+const start = () => { const m = cx; m.font = `100px ${F}`; const a = m.measureText('H').actualBoundingBoxAscent; if (a) capR = a / 100; if (!S.cut) demo(); else draw(true); };
+Promise.race([Promise.all([document.fonts.load(`100px Anton`), document.fonts.load(`600 20px Oswald`)]), new Promise(r => setTimeout(r, 2500))]).then(start, start);
+}
+</script>
+</body>
+</html>
