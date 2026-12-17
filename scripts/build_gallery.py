@@ -7,7 +7,7 @@ For each category folder in images/:
   - lists every photo EXCEPT the six featured slots (<category>-01 .. -06),
     which are hard-wired into index.html and edited from the admin page.
 The "View more" section on the home page is built from that list.
-It also writes portrait.html, fashion.html, event.html and maternity.html,
+It also writes portrait.html, fashion.html, event.html, maternity.html and sports.html,
 each showing every photo in its folder (featured six first).
 Descriptions for the featured photos live in scripts/alt_text.json.
 """
@@ -17,7 +17,7 @@ import re
 from html import escape
 from PIL import Image, ImageOps
 
-CATEGORIES = ["portrait", "fashion", "event", "maternity"]
+CATEGORIES = ["portrait", "fashion", "event", "maternity", "sports"]
 MAX_EDGE = 1800
 EXTS = (".jpg", ".jpeg", ".png", ".webp")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +33,8 @@ PAGES = {
               "Festivals, concerts, and live events covered on a press badge across Pennsylvania."),
     "maternity": ("Maternity", "Expecting & bump sessions",
                   "Maternity and bump sessions that celebrate this stretch of your family's story."),
+    "sports": ("Sports", "Athlete portraits & game day",
+               "Athlete portraits, team media days, and game-day coverage for football, soccer, and more."),
 }
 
 PAGE = """<!doctype html>

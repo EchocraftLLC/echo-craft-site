@@ -39,17 +39,7 @@
     "fashion-33.jpg",
     "fashion-34.jpg",
     "fashion-35.jpg",
-    "fashion-36.jpg",
-    "fashion-37.jpg",
-    "fashion-38.jpg",
-    "fashion-39.jpg",
-    "fashion-40.jpg",
-    "fashion-41.jpg",
-    "fashion-42.jpg",
-    "fashion-43.jpg",
-    "fashion-44.jpg",
-    "fashion-45.jpg",
-    "fashion-46.jpg"
+    "fashion-36.jpg"
   ],
   "event": [
     "event-07.jpg",
@@ -73,5 +63,11 @@
     "event-25.jpg",
     "event-26.jpg"
   ],
-  "maternity": []
+  "maternity": [],
+  "sports": [
+    "sports-07.jpg",
+    "sports-08.jpg",
+    "sports-09.jpg",
+    "sports-10.jpg"
+  ]
 }
