@@ -73,6 +73,17 @@ PAGE = """<!doctype html>
     </a>
     <nav class="site-nav" id="site-nav">
       <a href="index.html">Home</a>
+      <div class="nav-drop">
+        <a href="portfolio.html" class="nav-drop__toggle" aria-haspopup="true" aria-expanded="false" aria-current="page">Portfolio</a>
+        <div class="nav-drop__menu">
+          <a href="portrait.html"{cur_portrait}>Portrait</a>
+          <a href="fashion.html"{cur_fashion}>Fashion</a>
+          <a href="event.html"{cur_event}>Event</a>
+          <a href="maternity.html"{cur_maternity}>Maternity</a>
+          <a href="sports.html"{cur_sports}>Sports</a>
+          <a href="portfolio.html" class="nav-drop__all">See all portfolios</a>
+        </div>
+      </div>
       <a href="about.html">About</a>
       <a href="pricing.html">Pricing</a>
       <a href="book.html">Book a session</a>
@@ -140,8 +151,9 @@ def build_page(cat, files, alts):
             '      <figure class="gallery-item"><img src="images/{c}/{f}" srcset="images/thumbs/{c}/{t}.jpg 800w, images/{c}/{f} 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="{a}" loading="lazy" decoding="async" /></figure>'.format(
                 c=cat, f=f, t=stem, a=escape(alt, quote=True))
         )
+    cur = {f"cur_{c}": (' aria-current="page"' if c == cat else "") for c in PAGES}
     html = PAGE.format(label=label, cat=cat, blurb=escape(blurb, quote=True),
-                       lower=label.lower(), chips=chips, figures="\n".join(figures))
+                       lower=label.lower(), chips=chips, figures="\n".join(figures), **cur)
     with open(os.path.join(SITE, f"{cat}.html"), "w") as fh:
         fh.write(html)
 
