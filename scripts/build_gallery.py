@@ -34,7 +34,7 @@ PAGES = {
     "maternity": ("Maternity", "Expecting & bump sessions",
                   "Maternity and bump sessions that celebrate this stretch of your family's story."),
     "sports": ("Sports", "Athlete portraits & game day",
-               "Athlete portraits, team media days, and game-day coverage for football, soccer, and more."),
+               "Athlete portraits, team media days, and game-day coverage for football, soccer, basketball, and more."),
 }
 
 PAGE = """<!doctype html>
