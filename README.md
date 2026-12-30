@@ -43,13 +43,13 @@ link (Stripe, Square, PayPal, Pixieset), paste them between the quotes. The
 least one is filled in, and stays hidden otherwise.
 
 ## Mini sessions
-mini-sessions.html is a holiday booking page. The dates people can choose live in
-`js/site-config.js` (`holidayMinis`, one line per date: the day as YYYY-MM-DD and the words visitors
+mini-sessions.html is the mini session booking page. The dates people can choose live in
+`js/site-config.js` (`miniDates`, one line per date: the day as YYYY-MM-DD and the words visitors
 see). A date disappears from the page by itself once that day has passed; delete its line to take it
 away sooner, for example when it fills up.
 
-While at least one future date is listed, the home page button reads "Holiday minis", the page asks
-visitors to pick a date, and each request arrives by email labeled "Holiday mini session request"
+While at least one future date is listed, the home page button reads "Mini sessions", the page asks
+visitors to pick a date, and each request arrives by email labeled "Mini session request"
 with the chosen date. When no future dates are left, the home page button reads "Minis" and the page
 offers a "notify me when dates open" form, labeled "Mini-session notify list". When you announce new
 dates, email the people on that list from your inbox.
