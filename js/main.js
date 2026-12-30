@@ -11,6 +11,27 @@ if (navToggle && siteNav) {
   });
 }
 
+// Portfolio menu: on touch screens the first tap opens the menu, the second follows the link
+document.querySelectorAll(".nav-drop").forEach((drop) => {
+  const toggle = drop.querySelector(".nav-drop__toggle");
+  const canHover = window.matchMedia("(hover: hover)").matches;
+  toggle.addEventListener("click", (e) => {
+    if (window.innerWidth <= 720 || canHover || drop.classList.contains("is-open")) return;
+    e.preventDefault();
+    drop.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+  });
+  document.addEventListener("click", (e) => {
+    if (!drop.contains(e.target)) {
+      drop.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+  drop.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { drop.classList.remove("is-open"); toggle.focus(); }
+  });
+});
+
 // Hero fade-in (skipped if user prefers reduced motion)
 const heroContent = document.querySelector(".hero-content");
 if (heroContent) {

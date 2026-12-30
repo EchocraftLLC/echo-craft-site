@@ -7,7 +7,7 @@ For each category folder in images/:
   - lists every photo EXCEPT the six featured slots (<category>-01 .. -06),
     which are hard-wired into index.html and edited from the admin page.
 The "View more" section on the home page is built from that list.
-It also writes portrait.html, fashion.html, event.html and maternity.html,
+It also writes portrait.html, fashion.html, event.html, maternity.html and sports.html,
 each showing every photo in its folder (featured six first).
 Descriptions for the featured photos live in scripts/alt_text.json.
 """
@@ -17,7 +17,7 @@ import re
 from html import escape
 from PIL import Image, ImageOps
 
-CATEGORIES = ["portrait", "fashion", "event", "maternity"]
+CATEGORIES = ["portrait", "fashion", "event", "maternity", "sports"]
 MAX_EDGE = 1800
 EXTS = (".jpg", ".jpeg", ".png", ".webp")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +33,8 @@ PAGES = {
               "Festivals, concerts, and live events covered on a press badge across Pennsylvania."),
     "maternity": ("Maternity", "Expecting & bump sessions",
                   "Maternity and bump sessions that celebrate this stretch of your family's story."),
+    "sports": ("Sports", "Athlete portraits & game day",
+               "Athlete portraits, team media days, and game-day coverage for football, soccer, basketball, and more."),
 }
 
 PAGE = """<!doctype html>
@@ -57,7 +59,7 @@ PAGE = """<!doctype html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="canonical" href="https://echocraftllc.com/{cat}.html" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261217" />
   <link rel="icon" type="image/png" href="images/logo-icon.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
 </head>
@@ -71,6 +73,17 @@ PAGE = """<!doctype html>
     </a>
     <nav class="site-nav" id="site-nav">
       <a href="index.html">Home</a>
+      <div class="nav-drop">
+        <a href="portfolio.html" class="nav-drop__toggle" aria-haspopup="true" aria-expanded="false" aria-current="page">Portfolio</a>
+        <div class="nav-drop__menu">
+          <a href="portrait.html"{cur_portrait}>Portrait</a>
+          <a href="fashion.html"{cur_fashion}>Fashion</a>
+          <a href="event.html"{cur_event}>Event</a>
+          <a href="maternity.html"{cur_maternity}>Maternity</a>
+          <a href="sports.html"{cur_sports}>Sports</a>
+          <a href="portfolio.html" class="nav-drop__all">See all portfolios</a>
+        </div>
+      </div>
       <a href="about.html">About</a>
       <a href="pricing.html">Pricing</a>
       <a href="book.html">Book a session</a>
@@ -99,7 +112,7 @@ PAGE = """<!doctype html>
   <footer class="site-footer">
     <a href="index.html"><img src="images/logo.png" alt="Echocraft — Photography" class="site-footer__logo" /></a>
     <span>&copy; <span id="year"></span> Echocraft. Traveling across Pennsylvania.</span>
-    <span class="footer-contact"><a href="mailto:hello@echocraftllc.com">hello@echocraftllc.com</a> &middot; <a href="tel:+13028036742">(302) 803-6742</a></span>
+    <span class="footer-contact"><a href="mailto:hello@echocraftllc.com">hello@echocraftllc.com</a></span>
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="book.html">Book a session</a>
@@ -117,7 +130,7 @@ PAGE = """<!doctype html>
 
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
   <script src="js/cue-switch.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261217"></script>
 </body>
 </html>
 """
@@ -138,8 +151,9 @@ def build_page(cat, files, alts):
             '      <figure class="gallery-item"><img src="images/{c}/{f}" srcset="images/thumbs/{c}/{t}.jpg 800w, images/{c}/{f} 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="{a}" loading="lazy" decoding="async" /></figure>'.format(
                 c=cat, f=f, t=stem, a=escape(alt, quote=True))
         )
+    cur = {f"cur_{c}": (' aria-current="page"' if c == cat else "") for c in PAGES}
     html = PAGE.format(label=label, cat=cat, blurb=escape(blurb, quote=True),
-                       lower=label.lower(), chips=chips, figures="\n".join(figures))
+                       lower=label.lower(), chips=chips, figures="\n".join(figures), **cur)
     with open(os.path.join(SITE, f"{cat}.html"), "w") as fh:
         fh.write(html)
 

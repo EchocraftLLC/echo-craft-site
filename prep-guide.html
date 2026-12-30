@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="canonical" href="https://echocraftllc.com/prep-guide.html" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261217" />
   <link rel="icon" type="image/png" href="images/logo-icon.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
 </head>
@@ -33,6 +33,17 @@
     </a>
     <nav class="site-nav" id="site-nav">
       <a href="index.html">Home</a>
+      <div class="nav-drop">
+        <a href="portfolio.html" class="nav-drop__toggle" aria-haspopup="true" aria-expanded="false">Portfolio</a>
+        <div class="nav-drop__menu">
+          <a href="portrait.html">Portrait</a>
+          <a href="fashion.html">Fashion</a>
+          <a href="event.html">Event</a>
+          <a href="maternity.html">Maternity</a>
+          <a href="sports.html">Sports</a>
+          <a href="portfolio.html" class="nav-drop__all">See all portfolios</a>
+        </div>
+      </div>
       <a href="about.html">About</a>
       <a href="pricing.html">Pricing</a>
       <a href="book.html">Book a session</a>
@@ -97,7 +108,7 @@
   <footer class="site-footer">
     <a href="index.html"><img src="images/logo.png" alt="Echocraft — Photography" class="site-footer__logo" /></a>
     <span>&copy; <span id="year"></span> Echocraft. Traveling across Pennsylvania.</span>
-    <span class="footer-contact"><a href="mailto:hello@echocraftllc.com">hello@echocraftllc.com</a> &middot; <a href="tel:+13028036742">(302) 803-6742</a></span>
+    <span class="footer-contact"><a href="mailto:hello@echocraftllc.com">hello@echocraftllc.com</a></span>
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="book.html">Book a session</a>
@@ -115,6 +126,6 @@
 
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
   <script src="js/cue-switch.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261217"></script>
 </body>
 </html>

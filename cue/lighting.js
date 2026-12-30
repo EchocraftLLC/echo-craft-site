@@ -1350,6 +1350,8 @@ appEl.addEventListener("pointerdown", (e) => {
   const i = Number(h.dataset.ltH), svg = document.getElementById("lt-top");
   if (i !== sel()) { LT.sel = i; controls(); refresh(); }
   drag = { svg, id: e.pointerId };
+  // the picture is redrawn while dragging, which detaches the touched shape, so stop scrolling from the shape itself
+  e.target.addEventListener("touchmove", (t) => t.preventDefault(), { passive: false });
   try { svg.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
 });
 appEl.addEventListener("pointermove", (e) => {
