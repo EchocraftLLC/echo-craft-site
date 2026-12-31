@@ -9,7 +9,8 @@ For each category folder in images/:
 The home page has its own photos in images/home/.
 It also writes portrait.html, fashion.html, event.html, maternity.html and sports.html,
 each showing every photo in its folder, uncropped (see FIRST and LAST for the order).
-Descriptions for the featured photos live in scripts/alt_text.json.
+family.html and branding.html use the same layout with hand-picked portrait photos.
+Photo descriptions live in scripts/alt_text.json, and page words in scripts/service_text.json.
 """
 import json
 import os
@@ -80,24 +81,24 @@ PAGE = """<!doctype html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{label} Photography — Echocraft | Easton, Allentown &amp; Bethlehem, PA</title>
-  <meta name="description" content="{blurb} Echocraft is based near Easton, Allentown, and Bethlehem, PA, traveling across Pennsylvania." />
+  <title>{title}</title>
+  <meta name="description" content="{description}" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="{label} Photography — Echocraft" />
-  <meta property="og:description" content="{blurb}" />
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{description}" />
   <meta property="og:url" content="https://echocraftllc.com/{cat}.html" />
   <meta property="og:image" content="https://echocraftllc.com/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{label} Photography — Echocraft" />
-  <meta name="twitter:description" content="{blurb}" />
+  <meta name="twitter:title" content="{title}" />
+  <meta name="twitter:description" content="{description}" />
   <meta name="twitter:image" content="https://echocraftllc.com/images/og-image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="canonical" href="https://echocraftllc.com/{cat}.html" />
-  <link rel="stylesheet" href="css/style.css?v=20261231" />
+  <link rel="stylesheet" href="css/style.css?v=20261231b" />
   <script src="js/look.js?v=20261231" defer></script>
   <link rel="icon" type="image/png" href="images/logo-icon.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
@@ -132,7 +133,7 @@ PAGE = """<!doctype html>
 
   <section class="section section--tight" style="padding-bottom: 2rem;">
     <div class="gallery-page-head">
-      <h1>{label}</h1>
+      <h1>{heading}</h1>
       <p class="section-intro">{blurb}</p>
       <ul class="category-chips">
 {chips}
@@ -144,6 +145,7 @@ PAGE = """<!doctype html>
     <div class="gallery">
 {figures}
     </div>
+{details}
     <p class="gallery-page-cta"><a href="book.html#{cat}" class="btn">{cta}</a></p>
   </section>
 
@@ -175,15 +177,37 @@ PAGE = """<!doctype html>
 """
 
 
-def build_page(cat, files, alts):
-    label, _tagline, blurb = PAGES[cat]
+def details(text):
+    """The words under the photos: what a session includes, links, a client quote and questions."""
+    q = lambda s: escape(s, quote=False)
+    out = ['    <div class="service-details">']
+    for heading, body in text["sections"]:
+        out.append(f"      <div>\n        <h2>{q(heading)}</h2>\n        <p>{q(body)}</p>\n      </div>")
+    for question, answer in text["questions"]:
+        out.append(f"      <div>\n        <h3>{q(question)}</h3>\n        <p>{q(answer)}</p>\n      </div>")
+    if "quote" in text:
+        words, name = text["quote"]
+        out.append(f'      <blockquote class="testimonial">\n        <p class="testimonial__quote">{q(words)}</p>\n'
+                   f'        <p class="testimonial__name">— {q(name)}</p>\n      </blockquote>')
+    links = [("pricing.html", "Full pricing"), ("areas.html", "Service areas")] + [tuple(l) for l in text["links"]]
+    out.append('      <p class="service-details__links">' + " ".join(
+        f'<a href="{href}">{q(name)}</a>' for href, name in links) + "</p>")
+    out.append("    </div>")
+    return "\n".join(out)
+
+
+def build_page(page, files, alts, text, cat=None):
+    """page is the file to write; cat is the photo folder, when it differs (family, branding)."""
+    cat = cat or page
+    label = PAGES[cat][0]
+    blurb = text.get("intro") or PAGES[page][2]
     chips = "\n".join(
         '        <li><a href="{c}.html"{cur}>{l}</a></li>'.format(
-            c=c, l=PAGES[c][0], cur=' aria-current="page"' if c == cat else "")
+            c=c, l=PAGES[c][0], cur=' aria-current="page"' if c == page else "")
         for c in PAGES
     )
     figures = []
-    for i, f in enumerate(page_order(cat, files), 1):
+    for i, f in enumerate(files, 1):
         stem = os.path.splitext(f)[0]
         alt = alts.get(stem) or f"{label} photography by Echocraft, photo {i}"
         w, h = shape(cat, f)
@@ -192,10 +216,12 @@ def build_page(cat, files, alts):
                 c=cat, f=f, t=stem, w=w, h=h, r=round(w / h, 4),
                 s="(max-width: 720px) 100vw, 50vw" if w > h else "(max-width: 720px) 50vw, 33vw", a=escape(alt, quote=True))
         )
-    cur = {f"cur_{c}": (' aria-current="page"' if c == cat else "") for c in PAGES}
-    html = PAGE.format(label=label, cat=cat, blurb=escape(blurb, quote=True),
-                       cta=CTAS[cat], chips=chips, figures="\n".join(figures), **cur)
-    with open(os.path.join(SITE, f"{cat}.html"), "w") as fh:
+    cur = {f"cur_{c}": (' aria-current="page"' if c == page else "") for c in PAGES}
+    html = PAGE.format(cat=page, blurb=escape(blurb, quote=True), title=escape(text["title"], quote=True),
+                       description=escape(text["description"], quote=True), heading=escape(text["heading"]),
+                       details=details(text),
+                       cta=text.get("cta") or CTAS[page], chips=chips, figures="\n".join(figures), **cur)
+    with open(os.path.join(SITE, f"{page}.html"), "w") as fh:
         fh.write(html)
 
 
@@ -239,6 +265,8 @@ def main():
     manifest = {}
     with open(os.path.join(HERE, "alt_text.json")) as fh:
         alts = json.load(fh)
+    with open(os.path.join(HERE, "service_text.json")) as fh:
+        texts = json.load(fh)
     for cat in CATEGORIES:
         folder = os.path.join(ROOT, cat)
         files = sorted(f for f in os.listdir(folder) if f.lower().endswith(EXTS)) if os.path.isdir(folder) else []
@@ -250,7 +278,12 @@ def main():
                 continue  # featured slot, already on the page
             extras.append(f)
         manifest[cat] = extras
-        build_page(cat, files, alts)
+        build_page(cat, page_order(cat, files), alts, texts[cat])
+        if cat == "portrait":
+            by_stem = {os.path.splitext(f)[0]: f for f in files}
+            for page in ("family", "branding"):
+                picks = [by_stem[s] for s in texts[page]["photos"] if s in by_stem]
+                build_page(page, picks, alts, texts[page], cat="portrait")
     out = os.path.join(ROOT, "gallery.json")
     with open(out, "w") as fh:
         json.dump(manifest, fh, indent=2)
