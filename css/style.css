@@ -1086,3 +1086,4 @@ input, textarea, select { font: inherit; color: inherit; }
 .service-details__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .service-details__links a { text-decoration: underline; padding: 0.35rem 0; }
 @media (max-width: 720px) { .service-details { grid-template-columns: 1fr; gap: 1.75rem; } }
+.story-link { margin-top: 1.4rem; font-size: 1.1rem; }
