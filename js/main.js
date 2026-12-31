@@ -310,7 +310,7 @@ if (window.CUE_ON === false) {
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
   const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-  const list = Array.isArray(cfg.holidayMinis) ? cfg.holidayMinis : [];
+  const list = Array.isArray(cfg.miniDates) ? cfg.miniDates : [];
   const dates = list
     .map((d) => (typeof d === "string" ? { label: d.trim(), date: "" } : { label: String((d && d.label) || "").trim(), date: String((d && d.date) || "") }))
     .filter((d) => d.label && (!d.date || d.date >= today));
@@ -328,14 +328,13 @@ if (window.CUE_ON === false) {
   if (!open) return;
 
   // home page
-  text("hero-mini", "Holiday minis");
   text("promo-label", "Now booking");
-  text("promo-title", "Holiday mini sessions");
+  text("promo-title", "Mini sessions");
   text("promo-text", `Short sessions for $75: about 15 minutes, outdoors in Easton, and 5 edited photos.${range ? ` Dates run from ${range}.` : ""} Pick a date and I will confirm your time.`);
   text("promo-btn", "See dates and reserve");
 
   // mini sessions page
-  const field = document.getElementById("holiday-field");
+  const field = document.getElementById("mini-date-field");
   const select = document.getElementById("wl-date");
   if (!field || !select) return;
   dates.forEach((d) => {
@@ -350,9 +349,9 @@ if (window.CUE_ON === false) {
   const interestSelect = document.getElementById("wl-interest");
   if (interest) interest.hidden = true;
   if (interestSelect) interestSelect.disabled = true;   // not sent while dates are open
-  text("mini-title", "Holiday mini sessions");
-  text("mini-status", "Holiday mini sessions are open. Choose the date that works for you and I will confirm your exact time by email.");
+  text("mini-title", "Mini sessions");
+  text("mini-status", "Mini sessions are open. Choose the date that works for you and I will confirm your exact time by email.");
   text("mini-submit", "Request this date");
   const label = document.getElementById("mini-form-label");
-  if (label) label.value = "Holiday mini session request";
+  if (label) label.value = "Mini session request";
 })();
