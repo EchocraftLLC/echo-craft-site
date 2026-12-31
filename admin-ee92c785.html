@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261217" />
+  <link rel="stylesheet" href="css/style.css?v=20261231" />
   <link rel="icon" type="image/png" href="images/logo-icon.png" />
   <style>
     body { padding: clamp(1.5rem, 4vw, 3rem); max-width: 900px; margin: 0 auto; }
@@ -261,38 +261,48 @@
     ];
 
     const PHOTO_SLOTS = [
-      { path: "images/hero.jpg", label: "Hero (home banner)", file: "index.html" },
+      { path: "images/home/hero-1.jpg", label: "Home opening photo 1", file: "index.html" },
+      { path: "images/home/hero-2.jpg", label: "Home opening photo 2", file: "index.html" },
+      { path: "images/home/hero-3.jpg", label: "Home opening photo 3", file: "index.html" },
+      { path: "images/home/hero-4.jpg", label: "Home opening photo 4", file: "index.html" },
+      { path: "images/home/hero-5.jpg", label: "Home opening photo 5", file: "index.html" },
+      { path: "images/home/hero-6.jpg", label: "Home opening photo 6", file: "index.html" },
+      { path: "images/home/portrait.jpg", label: "Home portrait tile", file: "index.html" },
+      { path: "images/home/fashion.jpg", label: "Home fashion tile", file: "index.html" },
+      { path: "images/home/maternity.jpg", label: "Home maternity tile", file: "index.html" },
+      { path: "images/home/event.jpg", label: "Home event tile", file: "index.html" },
+      { path: "images/home/sports.jpg", label: "Home sports tile", file: "index.html" },
       { path: "images/about/portrait.jpg", label: "About page portrait", file: "about.html" },
-      { path: "images/portrait/portrait-01.jpg", label: "Portrait 1", file: "index.html" },
-      { path: "images/portrait/portrait-02.jpg", label: "Portrait 2", file: "index.html" },
-      { path: "images/portrait/portrait-03.jpg", label: "Portrait 3", file: "index.html" },
-      { path: "images/portrait/portrait-04.jpg", label: "Portrait 4", file: "index.html" },
-      { path: "images/portrait/portrait-05.jpg", label: "Portrait 5", file: "index.html" },
-      { path: "images/portrait/portrait-06.jpg", label: "Portrait 6", file: "index.html" },
-      { path: "images/fashion/fashion-01.jpg", label: "Fashion 1", file: "index.html" },
-      { path: "images/fashion/fashion-02.jpg", label: "Fashion 2", file: "index.html" },
-      { path: "images/fashion/fashion-03.jpg", label: "Fashion 3", file: "index.html" },
-      { path: "images/fashion/fashion-04.jpg", label: "Fashion 4", file: "index.html" },
-      { path: "images/fashion/fashion-05.jpg", label: "Fashion 5", file: "index.html" },
-      { path: "images/fashion/fashion-06.jpg", label: "Fashion 6", file: "index.html" },
-      { path: "images/event/event-01.jpg", label: "Event 1", file: "index.html" },
-      { path: "images/event/event-02.jpg", label: "Event 2", file: "index.html" },
-      { path: "images/event/event-03.jpg", label: "Event 3", file: "index.html" },
-      { path: "images/event/event-04.jpg", label: "Event 4", file: "index.html" },
-      { path: "images/event/event-05.jpg", label: "Event 5", file: "index.html" },
-      { path: "images/event/event-06.jpg", label: "Event 6", file: "index.html" },
-      { path: "images/maternity/maternity-01.jpg", label: "Maternity 1", file: "index.html" },
-      { path: "images/maternity/maternity-02.jpg", label: "Maternity 2", file: "index.html" },
-      { path: "images/maternity/maternity-03.jpg", label: "Maternity 3", file: "index.html" },
-      { path: "images/maternity/maternity-04.jpg", label: "Maternity 4", file: "index.html" },
-      { path: "images/maternity/maternity-05.jpg", label: "Maternity 5", file: "index.html" },
-      { path: "images/maternity/maternity-06.jpg", label: "Maternity 6", file: "index.html" },
-      { path: "images/sports/sports-01.jpg", label: "Sports 1", file: "index.html" },
-      { path: "images/sports/sports-02.jpg", label: "Sports 2", file: "index.html" },
-      { path: "images/sports/sports-03.jpg", label: "Sports 3", file: "index.html" },
-      { path: "images/sports/sports-04.jpg", label: "Sports 4", file: "index.html" },
-      { path: "images/sports/sports-05.jpg", label: "Sports 5", file: "index.html" },
-      { path: "images/sports/sports-06.jpg", label: "Sports 6", file: "index.html" },
+      { path: "images/portrait/portrait-01.jpg", label: "Portrait 1" },
+      { path: "images/portrait/portrait-02.jpg", label: "Portrait 2" },
+      { path: "images/portrait/portrait-03.jpg", label: "Portrait 3" },
+      { path: "images/portrait/portrait-04.jpg", label: "Portrait 4" },
+      { path: "images/portrait/portrait-05.jpg", label: "Portrait 5" },
+      { path: "images/portrait/portrait-06.jpg", label: "Portrait 6" },
+      { path: "images/fashion/fashion-01.jpg", label: "Fashion 1" },
+      { path: "images/fashion/fashion-02.jpg", label: "Fashion 2" },
+      { path: "images/fashion/fashion-03.jpg", label: "Fashion 3" },
+      { path: "images/fashion/fashion-04.jpg", label: "Fashion 4" },
+      { path: "images/fashion/fashion-05.jpg", label: "Fashion 5" },
+      { path: "images/fashion/fashion-06.jpg", label: "Fashion 6" },
+      { path: "images/event/event-01.jpg", label: "Event 1" },
+      { path: "images/event/event-02.jpg", label: "Event 2" },
+      { path: "images/event/event-03.jpg", label: "Event 3" },
+      { path: "images/event/event-04.jpg", label: "Event 4" },
+      { path: "images/event/event-05.jpg", label: "Event 5" },
+      { path: "images/event/event-06.jpg", label: "Event 6" },
+      { path: "images/maternity/maternity-01.jpg", label: "Maternity 1" },
+      { path: "images/maternity/maternity-02.jpg", label: "Maternity 2" },
+      { path: "images/maternity/maternity-03.jpg", label: "Maternity 3" },
+      { path: "images/maternity/maternity-04.jpg", label: "Maternity 4" },
+      { path: "images/maternity/maternity-05.jpg", label: "Maternity 5" },
+      { path: "images/maternity/maternity-06.jpg", label: "Maternity 6" },
+      { path: "images/sports/sports-01.jpg", label: "Sports 1" },
+      { path: "images/sports/sports-02.jpg", label: "Sports 2" },
+      { path: "images/sports/sports-03.jpg", label: "Sports 3" },
+      { path: "images/sports/sports-04.jpg", label: "Sports 4" },
+      { path: "images/sports/sports-05.jpg", label: "Sports 5" },
+      { path: "images/sports/sports-06.jpg", label: "Sports 6" },
     ];
 
     const COLOR_PALETTES = [
@@ -817,7 +827,7 @@
         const previewUrl = (bust) => `https://echocraftllc.com/${slot.path}?t=${bust}`;
 
         let initialPos = { x: 50, y: 50 };
-        try {
+        if (slot.file) try {
           const { text } = await loadFileText(slot.file);
           const { tag } = findImgTag(text, slot.path);
           initialPos = readObjectPosition(tag);
@@ -830,7 +840,7 @@
           <img src="${previewUrl(Date.now())}" alt="${slot.label}" style="object-position: ${initialPos.x}% ${initialPos.y}%;" onerror="this.style.opacity=0.3" />
           <input type="file" accept="image/*" />
           <button class="btn btn-small upload-btn">Upload</button>
-          <div class="crop-controls">
+          <div class="crop-controls"${slot.file ? "" : " hidden"}>
             <label>Horizontal <span class="crop-x-val">${initialPos.x}%</span></label>
             <input type="range" min="0" max="100" value="${initialPos.x}" class="crop-x" />
             <label>Vertical <span class="crop-y-val">${initialPos.y}%</span></label>
