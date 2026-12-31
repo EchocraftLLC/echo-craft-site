@@ -90,3 +90,12 @@ on a shared computer.
 If you ever rename admin-ee92c785.html to something else, remember to
 update both robots.txt and the Cloudflare Access application's path
 setting to match.
+
+## Look and movement
+- `images/home/` holds the home page's own photos: `hero-1` to `hero-6` (the opening photos; 1 to 3 show
+  first, 4 to 6 fade in over them) and one tile per category. Swap or reframe them from the admin page.
+- `js/look.js` runs the opening photos, fade-ins, phone buttons, swiping and booking shortcuts.
+  `book.html#maternity` opens the form with that session chosen (also portrait, branding, family,
+  event, sports, fashion).
+- Category pages show every photo whole. `FIRST` and `LAST` in `scripts/build_gallery.py` set which
+  photos lead a page and which go last; new uploads land in between.
