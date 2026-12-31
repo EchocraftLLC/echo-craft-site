@@ -238,11 +238,12 @@ def load_groups(cat, groups, files):
     return out
 
 
-def group_head(tag, name, where, text):
+def group_head(tag, name, where, text, story=None):
     q = lambda s: escape(s, quote=False)
     place = f'\n      <p class="group-head__where">{q(where)}</p>' if where else ""
     words = f"\n      <p>{q(text)}</p>" if text else ""
-    return f'    <div class="group-head">\n      <{tag}>{q(name)}</{tag}>{place}{words}\n    </div>'
+    more = f'\n      <p class="story-link"><a href="{story[0]}">{q(story[1])} &rarr;</a></p>' if story else ""
+    return f'    <div class="group-head">\n      <{tag}>{q(name)}</{tag}>{place}{words}{more}\n    </div>'
 
 
 def jump_links(items):
@@ -279,7 +280,7 @@ def group_sections(cat, group, alts):
     blocks = [jump_links([(p["id"], p["name"]) for p in group["parts"]])]
     for p in group["parts"]:
         blocks.append("\n".join([f'    <section class="group" id="{p["id"]}">',
-                                 group_head("h2", p["name"], p.get("where"), p["text"]), grid(cat, p["files"], alts), "    </section>"]))
+                                 group_head("h2", p["name"], p.get("where"), p["text"], p.get("story")), grid(cat, p["files"], alts), "    </section>"]))
     blocks.append(f'    <p class="group-note">{escape(group["note"], quote=False)}</p>')
     return "\n".join(blocks)
 

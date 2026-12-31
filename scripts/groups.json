@@ -21,6 +21,7 @@
             "id": "womens-basketball",
             "name": "Women's basketball",
             "text": "Introductions, huddles, and game action from the Leopards' home court.",
+            "story": ["story-courtside.html", "Read the story: Courtside with the Lafayette Leopards"],
             "photos": "30-37, 39-49, 52-53, 55, 61-64"
           },
           {

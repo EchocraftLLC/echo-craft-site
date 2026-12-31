@@ -1075,7 +1075,6 @@ input, textarea, select { font: inherit; color: inherit; }
   html { scroll-behavior: smooth; }
 }
 @media print { .phone-bar, .hero-pause { display: none !important; } .reveal { opacity: 1; transform: none; } }
-<<<<<<< HEAD
 
 /* Words under the photos on the service pages */
 .hero-location { font-family: var(--font-body); font-weight: 400; }
@@ -1097,13 +1096,12 @@ input, textarea, select { font: inherit; color: inherit; }
 .group-head { max-width: 44rem; margin-bottom: 1.5rem; }
 .group-head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.1; }
 .group-head__where { color: var(--color-text-muted); font-size: 0.92rem; margin-top: 0.35rem; }
-.group-head p:last-child:not(.group-head__where) { margin-top: 0.7rem; line-height: 1.6; }
+.group-head p:not(.group-head__where) { margin-top: 0.7rem; line-height: 1.6; }
 .group-parts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
 .group-parts a { text-decoration: underline; padding: 0.35rem 0; }
 .group-more { margin-top: 1rem; }
 .group-note { max-width: 44rem; margin: 3rem 0 0; color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.6; }
 .portfolio-grid + .portfolio-groups { margin: 3.5rem 0 1.5rem; }
 .portfolio-card__text h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; }
-=======
+
 .story-link { margin-top: 1.4rem; font-size: 1.1rem; }
->>>>>>> origin/main
