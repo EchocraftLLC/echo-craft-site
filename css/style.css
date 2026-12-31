@@ -1075,4 +1075,15 @@ input, textarea, select { font: inherit; color: inherit; }
   html { scroll-behavior: smooth; }
 }
 @media print { .phone-bar, .hero-pause { display: none !important; } .reveal { opacity: 1; transform: none; } }
+
+/* Words under the photos on the service pages */
+.hero-location { font-family: var(--font-body); font-weight: 400; }
+.service-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; max-width: 1000px; margin: 3.5rem auto 0; }
+.service-details h2 { font-size: 1.6rem; margin-bottom: 0.6rem; }
+.service-details h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+.service-details p { color: var(--color-text); line-height: 1.6; }
+.service-details .testimonial, .service-details__links { grid-column: 1 / -1; margin: 0; }
+.service-details__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.service-details__links a { text-decoration: underline; padding: 0.35rem 0; }
+@media (max-width: 720px) { .service-details { grid-template-columns: 1fr; gap: 1.75rem; } }
 .story-link { margin-top: 1.4rem; font-size: 1.1rem; }
