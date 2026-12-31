@@ -11,6 +11,14 @@ It also writes portrait.html, fashion.html, event.html, maternity.html and sport
 each showing every photo in its folder, uncropped (see FIRST and LAST for the order).
 family.html and branding.html use the same layout with hand-picked portrait photos.
 Photo descriptions live in scripts/alt_text.json, and page words in scripts/service_text.json.
+
+Teams and events live in scripts/groups.json. Sports and Event are split into those groups, and a
+group with a "page" also gets its own page (lafayette-leopards.html, artsquest.html). To add one:
+  1. put the photos in images/sports/ or images/event/ with the next free numbers
+  2. add an entry to groups.json, listing photo numbers such as "76-90"
+  3. for a group with a "page", add that page to sitemap.xml
+A part with no photos is left out until it has some. Photos in no group show under the category's
+"other" heading, so nothing is ever hidden.
 """
 import json
 import os
@@ -98,7 +106,7 @@ PAGE = """<!doctype html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="canonical" href="https://echocraftllc.com/{cat}.html" />
-  <link rel="stylesheet" href="css/style.css?v=20261231b" />
+  <link rel="stylesheet" href="css/style.css?v=20261231c" />
   <script src="js/look.js?v=20261231" defer></script>
   <link rel="icon" type="image/png" href="images/logo-icon.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
@@ -142,11 +150,9 @@ PAGE = """<!doctype html>
   </section>
 
   <section class="section" style="padding-top: 0;">
-    <div class="gallery">
-{figures}
-    </div>
+{gallery}
 {details}
-    <p class="gallery-page-cta"><a href="book.html#{cat}" class="btn">{cta}</a></p>
+    <p class="gallery-page-cta"><a href="book.html#{book}" class="btn">{cta}</a></p>
   </section>
 
   <footer class="site-footer">
@@ -196,34 +202,125 @@ def details(text):
     return "\n".join(out)
 
 
-def build_page(page, files, alts, text, cat=None):
-    """page is the file to write; cat is the photo folder, when it differs (family, branding)."""
+def figure(cat, f, alts, n):
+    stem = os.path.splitext(f)[0]
+    alt = alts.get(stem) or f"{PAGES[cat][0]} photography by Echocraft, photo {n}"
+    w, h = shape(cat, f)
+    return (
+        '      <figure class="gallery-item" style="--ratio: {r}"><img width="{w}" height="{h}" src="images/{c}/{f}" srcset="images/thumbs/{c}/{t}.jpg 800w, images/{c}/{f} 1600w" sizes="{s}" alt="{a}" loading="lazy" decoding="async" /></figure>'.format(
+            c=cat, f=f, t=stem, w=w, h=h, r=round(w / h, 4),
+            s="(max-width: 720px) 100vw, 50vw" if w > h else "(max-width: 720px) 50vw, 33vw", a=escape(alt, quote=True)))
+
+
+def grid(cat, files, alts):
+    figures = "\n".join(figure(cat, f, alts, i) for i, f in enumerate(files, 1))
+    return f'    <div class="gallery">\n{figures}\n    </div>'
+
+
+def pick(cat, spec, files):
+    """Turn "1-3, 7" into that category's file names, in that order. Missing photos are skipped."""
+    by_num = {int(m.group(1)): f for f in files if (m := re.match(rf"{cat}-(\d+)\.", f, re.I))}
+    nums = []
+    for part in filter(None, (p.strip() for p in spec.split(","))):
+        a, _, b = part.partition("-")
+        nums += range(int(a), int(b or a) + 1)
+    return [by_num[n] for n in nums if n in by_num]
+
+
+def load_groups(cat, groups, files):
+    """The category's groups with their photos filled in, leaving out any without photos."""
+    out = []
+    for g in groups[cat]["groups"]:
+        parts = [dict(p, files=pick(cat, p["photos"], files)) for p in g["parts"]]
+        parts = [p for p in parts if p["files"]]
+        if parts:
+            out.append(dict(g, parts=parts, files=[f for p in parts for f in p["files"]]))
+    return out
+
+
+def group_head(tag, name, where, text):
+    q = lambda s: escape(s, quote=False)
+    place = f'\n      <p class="group-head__where">{q(where)}</p>' if where else ""
+    words = f"\n      <p>{q(text)}</p>" if text else ""
+    return f'    <div class="group-head">\n      <{tag}>{q(name)}</{tag}>{place}{words}\n    </div>'
+
+
+def jump_links(items):
+    links = "\n".join(f'      <li><a href="#{i}">{escape(n, quote=False)}</a></li>' for i, n in items)
+    return f'    <ul class="group-jump">\n{links}\n    </ul>'
+
+
+def category_sections(cat, groups, conf, files, alts):
+    """Sports and Event: one section per team or place, then every photo that is in no group."""
+    used = {f for g in groups for f in g["files"]}
+    rest = [f for f in files if f not in used]
+    blocks, jumps = [], []
+    for g in groups:
+        shown = pick(cat, g["highlights"], files) if g.get("page") else g["files"]
+        block = [f'    <section class="group" id="{g["id"]}">',
+                 group_head("h2", g["name"], g.get("where"), g["text"]), grid(cat, shown, alts)]
+        if g.get("page"):
+            links = "".join(f'<a href="{g["page"]}.html#{p["id"]}">{escape(p["name"], quote=False)}</a>' for p in g["parts"])
+            block.append(f'    <p class="group-parts">{links}</p>')
+            block.append(f'    <p class="group-more"><a href="{g["page"]}.html" class="btn btn--ghost">'
+                         f'See all {len(g["files"])} photos</a></p>')
+        blocks.append("\n".join(block + ["    </section>"]))
+        jumps.append((g["id"], g["name"]))
+    if rest:
+        other = conf["other"]
+        blocks.append("\n".join([f'    <section class="group" id="{other["id"]}">',
+                                 group_head("h2", other["name"], None, other["text"]), grid(cat, rest, alts), "    </section>"]))
+        jumps.append((other["id"], other["name"]))
+    return "\n".join([jump_links(jumps)] + blocks)
+
+
+def group_sections(cat, group, alts):
+    """A team's or place's own page: one section per part, such as Musikfest."""
+    blocks = [jump_links([(p["id"], p["name"]) for p in group["parts"]])]
+    for p in group["parts"]:
+        blocks.append("\n".join([f'    <section class="group" id="{p["id"]}">',
+                                 group_head("h2", p["name"], p.get("where"), p["text"]), grid(cat, p["files"], alts), "    </section>"]))
+    blocks.append(f'    <p class="group-note">{escape(group["note"], quote=False)}</p>')
+    return "\n".join(blocks)
+
+
+def update_portfolio(groups):
+    """Cards on portfolio.html for every group that has its own page."""
+    path = os.path.join(SITE, "portfolio.html")
+    with open(path) as fh:
+        html = fh.read()
+    cards = []
+    for cat, g in groups:
+        if not g.get("page"):
+            continue
+        cover = os.path.splitext(pick(cat, g["cover"], g["files"])[0])[0]
+        cards.append(f'      <a class="portfolio-card" href="{g["page"]}.html">\n'
+                     f'        <img src="images/thumbs/{cat}/{cover}.jpg" alt="" loading="lazy" />\n'
+                     f'        <div class="portfolio-card__text"><h3>{escape(g["name"], quote=False)}</h3>'
+                     f'<span>{escape(", ".join(p["name"] for p in g["parts"]), quote=False)}</span></div>\n      </a>')
+    start, end = "<!-- GROUPS:START -->", "<!-- GROUPS:END -->"
+    a, b = html.index(start) + len(start), html.index(end)
+    with open(path, "w") as fh:
+        fh.write(html[:a] + "\n" + "\n".join(cards) + "\n      " + html[b:])
+
+
+def build_page(page, files, alts, text, cat=None, gallery=None):
+    """page is the file to write; cat is the photo folder, when it differs (family, branding, teams)."""
     cat = cat or page
-    label = PAGES[cat][0]
     blurb = text.get("intro") or PAGES[page][2]
     chips = "\n".join(
         '        <li><a href="{c}.html"{cur}>{l}</a></li>'.format(
-            c=c, l=PAGES[c][0], cur=' aria-current="page"' if c == page else "")
+            c=c, l=PAGES[c][0], cur=' aria-current="page"' if c == page else ' aria-current="true"' if c == text.get("book") else "")
         for c in PAGES
     )
-    figures = []
-    for i, f in enumerate(files, 1):
-        stem = os.path.splitext(f)[0]
-        alt = alts.get(stem) or f"{label} photography by Echocraft, photo {i}"
-        w, h = shape(cat, f)
-        figures.append(
-            '      <figure class="gallery-item" style="--ratio: {r}"><img width="{w}" height="{h}" src="images/{c}/{f}" srcset="images/thumbs/{c}/{t}.jpg 800w, images/{c}/{f} 1600w" sizes="{s}" alt="{a}" loading="lazy" decoding="async" /></figure>'.format(
-                c=cat, f=f, t=stem, w=w, h=h, r=round(w / h, 4),
-                s="(max-width: 720px) 100vw, 50vw" if w > h else "(max-width: 720px) 50vw, 33vw", a=escape(alt, quote=True))
-        )
     cur = {f"cur_{c}": (' aria-current="page"' if c == page else "") for c in PAGES}
-    html = PAGE.format(cat=page, blurb=escape(blurb, quote=True), title=escape(text["title"], quote=True),
+    html = PAGE.format(cat=page, book=text.get("book") or page, blurb=escape(blurb, quote=True),
+                       title=escape(text["title"], quote=True),
                        description=escape(text["description"], quote=True), heading=escape(text["heading"]),
-                       details=details(text),
-                       cta=text.get("cta") or CTAS[page], chips=chips, figures="\n".join(figures), **cur)
+                       details=details(text) if "sections" in text else "",
+                       cta=text.get("cta") or CTAS[page], chips=chips, gallery=gallery or grid(cat, files, alts), **cur)
     with open(os.path.join(SITE, f"{page}.html"), "w") as fh:
         fh.write(html)
-
 
 
 THUMB_W = 800
@@ -267,6 +364,9 @@ def main():
         alts = json.load(fh)
     with open(os.path.join(HERE, "service_text.json")) as fh:
         texts = json.load(fh)
+    with open(os.path.join(HERE, "groups.json")) as fh:
+        groups = json.load(fh)
+    built = []
     for cat in CATEGORIES:
         folder = os.path.join(ROOT, cat)
         files = sorted(f for f in os.listdir(folder) if f.lower().endswith(EXTS)) if os.path.isdir(folder) else []
@@ -278,12 +378,24 @@ def main():
                 continue  # featured slot, already on the page
             extras.append(f)
         manifest[cat] = extras
-        build_page(cat, page_order(cat, files), alts, texts[cat])
+        files = page_order(cat, files)
+        if cat in groups:
+            found = load_groups(cat, groups, files)
+            build_page(cat, files, alts, texts[cat],
+                       gallery=category_sections(cat, found, groups[cat], files, alts))
+            for g in found:
+                built.append((cat, g))
+                if g.get("page"):
+                    build_page(g["page"], g["files"], alts, dict(g["page_text"], intro=g["text"], book=cat),
+                               cat=cat, gallery=group_sections(cat, g, alts))
+        else:
+            build_page(cat, files, alts, texts[cat])
         if cat == "portrait":
             by_stem = {os.path.splitext(f)[0]: f for f in files}
             for page in ("family", "branding"):
                 picks = [by_stem[s] for s in texts[page]["photos"] if s in by_stem]
                 build_page(page, picks, alts, texts[page], cat="portrait")
+    update_portfolio(sorted(built, key=lambda b: b[0] != "sports"))  # sports leads the site
     out = os.path.join(ROOT, "gallery.json")
     with open(out, "w") as fh:
         json.dump(manifest, fh, indent=2)

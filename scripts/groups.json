@@ -1,0 +1,109 @@
+{
+  "sports": {
+    "groups": [
+      {
+        "id": "lafayette-leopards",
+        "name": "Lafayette Leopards",
+        "page": "lafayette-leopards",
+        "where": "Lafayette College, Easton, PA",
+        "text": "Women's and men's basketball at Lafayette College in Easton, along with the cheer team, the dance team, and the Leopard.",
+        "cover": "19",
+        "highlights": "15, 44, 19, 30, 23, 51",
+        "note": "Echocraft is an independent photography business. The team name is here to say who is in the photos, not to suggest that Lafayette College endorses Echocraft.",
+        "page_text": {
+          "title": "Lafayette Leopards Basketball Photos, Easton PA — Echocraft",
+          "description": "Lafayette Leopards women's and men's basketball photos from Easton, PA: game action, introductions, the bench, cheer, and dance. By Echocraft.",
+          "heading": "Lafayette Leopards",
+          "cta": "Request sports coverage"
+        },
+        "parts": [
+          {
+            "id": "womens-basketball",
+            "name": "Women's basketball",
+            "text": "Introductions, huddles, and game action from the Leopards' home court.",
+            "photos": "30-37, 39-49, 52-53, 55, 61-64"
+          },
+          {
+            "id": "mens-basketball",
+            "name": "Men's basketball",
+            "text": "Game action and the bench, from the Leopards' home court.",
+            "photos": "15, 11-14, 17-21, 25-29, 65, 67-69"
+          },
+          {
+            "id": "cheer-dance",
+            "name": "Cheer, dance & the Leopard",
+            "text": "Everything around the game that makes it feel like game day.",
+            "photos": "23, 16, 22, 24, 38, 50-51, 54, 56-60, 66, 70-75"
+          }
+        ]
+      }
+    ],
+    "other": {
+      "id": "athlete-portraits",
+      "name": "Athlete portraits",
+      "text": "One-on-one football and soccer portraits, on location."
+    }
+  },
+  "event": {
+    "groups": [
+      {
+        "id": "artsquest",
+        "name": "ArtsQuest events",
+        "page": "artsquest",
+        "where": "Bethlehem, PA",
+        "text": "ArtsQuest is the Bethlehem nonprofit behind Musikfest and the events at SteelStacks. I have photographed concerts and festivals there as house media.",
+        "cover": "22",
+        "highlights": "22, 8, 15, 26, 12, 20",
+        "note": "Echocraft is an independent photography business. ArtsQuest, event, and artist names are here to say where the photos were taken and who is in them, not to suggest an endorsement.",
+        "page_text": {
+          "title": "Musikfest & ArtsQuest Event Photos, Bethlehem PA — Echocraft",
+          "description": "Concert and festival photos from ArtsQuest events in Bethlehem, PA, including Musikfest and ReggaeFest. Photographed by Echocraft.",
+          "heading": "ArtsQuest events",
+          "cta": "Book event coverage"
+        },
+        "parts": [
+          {
+            "id": "musikfest",
+            "name": "Musikfest",
+            "where": "Bethlehem, PA · every summer",
+            "text": "ArtsQuest's ten-day music festival, with stages across Bethlehem. These photos are from Bailey Zimmerman's show on the Wind Creek Steel Stage in August 2026.",
+            "photos": "8, 12, 4, 16"
+          },
+          {
+            "id": "reggaefest",
+            "name": "One Earth ReggaeFest",
+            "where": "SteelStacks, Bethlehem, PA · every summer",
+            "text": "A free, family-friendly day of reggae, food, and craft vendors on the SteelStacks campus.",
+            "photos": "22, 26, 24, 20, 17"
+          },
+          {
+            "id": "soccerfest",
+            "name": "SoccerFest",
+            "where": "SteelStacks, Bethlehem, PA",
+            "text": "ArtsQuest's soccer celebration at SteelStacks, with free match watch parties, live music, and family activities.",
+            "photos": ""
+          },
+          {
+            "id": "plant-bingo",
+            "name": "Plant Bingo",
+            "where": "SteelStacks, Bethlehem, PA",
+            "text": "Bingo with plants for prizes, hosted by ArtsQuest and The Wicked Botanist.",
+            "photos": ""
+          },
+          {
+            "id": "concerts",
+            "name": "Concerts",
+            "where": "Bethlehem, PA",
+            "text": "Parker Barrow, on stage and behind the scenes.",
+            "photos": "15, 21, 1, 9, 25, 19, 23, 5"
+          }
+        ]
+      }
+    ],
+    "other": {
+      "id": "more-events",
+      "name": "More concerts & events",
+      "text": "Live music, DJs, and nights out."
+    }
+  }
+}
