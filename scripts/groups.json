@@ -73,8 +73,8 @@
             "id": "reggaefest",
             "name": "One Earth ReggaeFest",
             "where": "SteelStacks, Bethlehem, PA · every summer",
-            "text": "A free, family-friendly day of reggae, food, and craft vendors on the SteelStacks campus.",
-            "photos": "22, 26, 24, 20, 17"
+            "text": "A free, family-friendly day of reggae, food, and craft vendors on the SteelStacks campus. Jesse Royal headlined in July 2026.",
+            "photos": "22, 6, 26, 2, 24, 20, 10, 13, 17"
           },
           {
             "id": "soccerfest",
@@ -102,8 +102,8 @@
     ],
     "other": {
       "id": "more-events",
-      "name": "More concerts & events",
-      "text": "Live music, DJs, and nights out."
+      "name": "More events",
+      "text": "DJs and nights out."
     }
   }
 }
