@@ -1075,3 +1075,4 @@ input, textarea, select { font: inherit; color: inherit; }
   html { scroll-behavior: smooth; }
 }
 @media print { .phone-bar, .hero-pause { display: none !important; } .reveal { opacity: 1; transform: none; } }
+.story-link { margin-top: 1.4rem; font-size: 1.1rem; }
