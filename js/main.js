@@ -328,7 +328,6 @@ if (window.CUE_ON === false) {
   if (!open) return;
 
   // home page
-  text("hero-mini", "Mini sessions");
   text("promo-label", "Now booking");
   text("promo-title", "Mini sessions");
   text("promo-text", `Short sessions for $75: about 15 minutes, outdoors in Easton, and 5 edited photos.${range ? ` Dates run from ${range}.` : ""} Pick a date and I will confirm your time.`);
