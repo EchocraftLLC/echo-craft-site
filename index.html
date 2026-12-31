@@ -20,7 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="canonical" href="https://echocraftllc.com/" />
-  <link rel="stylesheet" href="css/style.css?v=20261217" />
+  <link rel="stylesheet" href="css/style.css?v=20261231" />
+  <script src="js/look.js?v=20261231" defer></script>
   <link rel="icon" type="image/png" href="images/logo-icon.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
   <script type="application/ld+json">
@@ -38,7 +39,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
 
   <header class="site-header">
     <a href="index.html" class="site-header__mark">
@@ -60,32 +61,74 @@
       </div>
       <a href="about.html">About</a>
       <a href="pricing.html">Pricing</a>
-      <a href="book.html">Book a session</a>
-      <a href="cue/" class="nav-cta">For Photographers</a>
+      <a href="book.html" class="nav-book">Book a session</a>
     </nav>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
   </header>
 
-  <section class="hero">
-    <div class="hero-frame" data-placeholder="Add hero image at images/hero.jpg (wide, ~2400px)">
-      <img src="images/hero.jpg" alt="Colorful painted mural of a street of houses in light and shadow" onerror="this.parentElement.classList.add('is-missing')" />
-    </div>
-    <div class="hero-content">
-      <!-- ADMIN:HERO_KICKER:START --><p class="hero-kicker" style="color: #000000;">Hi, I'm Shaine welcome!</p><!-- ADMIN:HERO_KICKER:END -->
-      <div class="hero-mark">
-        <!-- ADMIN:HERO_TITLE:START --><h1 class="hero-mark__title" style="color: #1f2328;">Echocraft</h1><!-- ADMIN:HERO_TITLE:END -->
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-panels">
+      <div class="hero-panel is-active">
+        <img src="images/home/hero-1.jpg" alt="Woman in glasses and a striped dress beside a city fountain" style="object-position: 50% 15%;" fetchpriority="high" />
+        <img data-src="images/home/hero-4.jpg" alt="Expecting mother smiling as her partner kisses her belly" style="object-position: 50% 0%;" class="hero-panel__next" />
       </div>
-      <!-- ADMIN:HERO_TAGLINE:START --><p class="hero-tagline" style="color: #000000;">Portrait, fashion, and event photography.</p><!-- ADMIN:HERO_TAGLINE:END -->
-      <!-- ADMIN:HERO_LOCATION:START --><p class="hero-location" style="color: #0f0f10;">Traveling across Pennsylvania</p><!-- ADMIN:HERO_LOCATION:END -->
+      <div class="hero-panel">
+        <img src="images/home/hero-2.jpg" alt="Profile of a model with short hair and round glasses in red and blue light" style="object-position: 45% 0%;" />
+        <img data-src="images/home/hero-5.jpg" alt="Vocalist with long locs singing into a microphone on stage" style="object-position: 50% 20%;" class="hero-panel__next" />
+      </div>
+      <div class="hero-panel">
+        <img src="images/home/hero-3.jpg" alt="Football player in a number 22 jersey holding the ball overhead" style="object-position: 50% 20%;" />
+        <img data-src="images/home/hero-6.jpg" alt="Basketball player driving past a defender" style="object-position: 50% 40%;" class="hero-panel__next" />
+      </div>
+    </div>
+    <button type="button" class="hero-pause" aria-pressed="false" hidden>Pause photos</button>
+    <div class="hero-content">
+      <div class="hero-words">
+        <!-- ADMIN:HERO_KICKER:START --><p class="hero-kicker" style="color: #ffffff;">Hi, I'm Shaine welcome!</p><!-- ADMIN:HERO_KICKER:END -->
+        <!-- ADMIN:HERO_TITLE:START --><h1 class="hero-mark__title" style="color: #ffffff;">Photos that feel like you</h1><!-- ADMIN:HERO_TITLE:END -->
+        <!-- ADMIN:HERO_TAGLINE:START --><p class="hero-tagline" style="color: #ffffff;">Portrait, fashion, event, maternity, and sports photography.</p><!-- ADMIN:HERO_TAGLINE:END -->
+        <!-- ADMIN:HERO_LOCATION:START --><p class="hero-location" style="color: #ffffff;">Traveling across Pennsylvania</p><!-- ADMIN:HERO_LOCATION:END -->
+      </div>
       <div class="hero-buttons">
-        <a href="book.html" class="btn hero-cta">Book a session</a>
-        <a href="mini-sessions.html" class="btn btn--ghost hero-mini" id="hero-mini">Minis</a>
+        <a href="book.html" class="btn">Book a session</a>
+        <a href="#work" class="btn btn--ghost">See the work</a>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <!-- ADMIN:HOME_INTRO:START --><p class="section-intro">I shoot portraits that feel like you, fashion coverage that moves, and events I get to run around with a press badge for all across Pennsylvania. Take a look around, and if something clicks, let's talk.</p><!-- ADMIN:HOME_INTRO:END -->
+  <section class="section" id="work">
+    <h2 class="home-heading">What are you here for?</h2>
+    <div class="work-tiles">
+      <a class="work-tile" id="sports" href="sports.html">
+        <img src="images/home/sports.jpg" alt="Basketball team cheering from the bench" style="object-position: 50% 30%;" loading="lazy" decoding="async" />
+        <span class="work-tile__text"><strong>Sports</strong><span>Athlete portraits &amp; game day</span></span>
+      </a>
+      <a class="work-tile" id="event" href="event.html">
+        <img src="images/home/event.jpg" alt="Guitarist performing on an outdoor stage" style="object-position: 50% 20%;" loading="lazy" decoding="async" />
+        <span class="work-tile__text"><strong>Events</strong><span>Festivals &amp; live coverage</span></span>
+      </a>
+      <a class="work-tile" id="portrait" href="portrait.html">
+        <img src="images/home/portrait.jpg" alt="Woman and young boy smiling together" style="object-position: 50% 30%;" loading="lazy" decoding="async" />
+        <span class="work-tile__text"><strong>Portrait &amp; family</strong><span>Personal, couples &amp; branding</span></span>
+      </a>
+      <a class="work-tile" id="fashion" href="fashion.html">
+        <img src="images/home/fashion.jpg" alt="Model in a white gown on the runway" style="object-position: 50% 0%;" loading="lazy" decoding="async" />
+        <span class="work-tile__text"><strong>Fashion</strong><span>Runway &amp; editorial</span></span>
+      </a>
+      <a class="work-tile" id="maternity" href="maternity.html">
+        <img src="images/home/maternity.jpg" alt="Man kissing his pregnant partner's belly" style="object-position: 50% 0%;" loading="lazy" decoding="async" />
+        <span class="work-tile__text"><strong>Maternity</strong><span>Expecting &amp; bump sessions</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section meet">
+    <img src="images/about/portrait.jpg" alt="Shaine, the photographer behind Echocraft" class="meet__photo" loading="lazy" decoding="async" />
+    <div>
+      <h2 class="home-heading">The person behind the camera</h2>
+      <!-- ADMIN:HOME_INTRO:START --><p class="section-intro">I shoot portraits that feel like you, fashion coverage that moves, and events I get to run around with a press badge for all across Pennsylvania. Take a look around, and if something clicks, let's talk.</p><!-- ADMIN:HOME_INTRO:END -->
+      <p><a href="about.html" class="btn btn--ghost">More about me</a></p>
+    </div>
   </section>
 
   <section class="section credibility">
@@ -98,109 +141,6 @@
       <li>Soccerfest</li>
     </ul>
     <p class="credibility__more"><a href="press.html">Press &amp; media kit &rarr;</a></p>
-  </section>
-
-  <section class="section" style="padding-top: 0;">
-    <noscript><p class="section-intro">Please enable JavaScript to view the full photo galleries.</p></noscript>
-
-    <ul class="category-chips">
-      <li><a href="#portrait">Portrait</a></li>
-      <li><a href="#fashion">Fashion</a></li>
-      <li><a href="#event">Event</a></li>
-      <li><a href="#maternity">Maternity</a></li>
-      <li><a href="#sports">Sports</a></li>
-    </ul>
-
-    <div class="category-heading" id="portrait">
-      <h2>Portrait</h2>
-      <span>Branding &amp; personal sessions</span>
-      <a class="category-heading__all" href="portrait.html">See all &rarr;</a>
-    </div>
-    <div class="gallery">
-      <figure class="gallery-item" data-placeholder="portrait-01.jpg"><img src="images/portrait/portrait-01.jpg" srcset="images/thumbs/portrait/portrait-01.jpg 800w, images/portrait/portrait-01.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Couple in green and red sweaters posing beside a Christmas tree" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="portrait-02.jpg"><img src="images/portrait/portrait-02.jpg" srcset="images/thumbs/portrait/portrait-02.jpg 800w, images/portrait/portrait-02.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Smiling woman in a blue striped dress sitting outdoors in a city square" loading="lazy" style="object-position: center 5%;" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="portrait-03.jpg"><img src="images/portrait/portrait-03.jpg" srcset="images/thumbs/portrait/portrait-03.jpg 800w, images/portrait/portrait-03.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Woman and young boy smiling together in front of a Christmas tree" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="portrait-04.jpg"><img src="images/portrait/portrait-04.jpg" srcset="images/thumbs/portrait/portrait-04.jpg 800w, images/portrait/portrait-04.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Couple sharing a kiss on the cheek on a couch with holiday decor" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="portrait-05.jpg"><img src="images/portrait/portrait-05.jpg" srcset="images/thumbs/portrait/portrait-05.jpg 800w, images/portrait/portrait-05.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Parent and two children laughing together on a holiday-styled couch" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="portrait-06.jpg"><img src="images/portrait/portrait-06.jpg" srcset="images/thumbs/portrait/portrait-06.jpg 800w, images/portrait/portrait-06.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Couple sitting close together on a couch in a Christmas-themed setup" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-    </div>
-    <div class="gallery gallery--extra" id="more-portrait" data-category="portrait" hidden></div>
-    <div class="view-more-wrap" data-for="portrait" hidden>
-      <button type="button" class="btn btn--ghost view-more" aria-expanded="false" aria-controls="more-portrait">View more portrait</button>
-    </div>
-
-    <div class="category-heading" id="fashion">
-      <h2>Fashion</h2>
-      <span>Runway &amp; editorial</span>
-      <a class="category-heading__all" href="fashion.html">See all &rarr;</a>
-    </div>
-    <div class="gallery">
-      <figure class="gallery-item" data-placeholder="fashion-01.jpg"><img src="images/fashion/fashion-01.jpg" srcset="images/thumbs/fashion/fashion-01.jpg 800w, images/fashion/fashion-01.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Model in a white gown with blue embellishments on the runway" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="fashion-02.jpg"><img src="images/fashion/fashion-02.jpg" srcset="images/thumbs/fashion/fashion-02.jpg 800w, images/fashion/fashion-02.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Dramatic red and blue lit profile portrait of a model" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="fashion-03.jpg"><img src="images/fashion/fashion-03.jpg" srcset="images/thumbs/fashion/fashion-03.jpg 800w, images/fashion/fashion-03.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Model in a denim corset top and skirt walking the runway" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="fashion-04.jpg"><img src="images/fashion/fashion-04.jpg" srcset="images/thumbs/fashion/fashion-04.jpg 800w, images/fashion/fashion-04.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Model in a red, black and white chevron gown on the runway" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="fashion-05.jpg"><img src="images/fashion/fashion-05.jpg" srcset="images/thumbs/fashion/fashion-05.jpg 800w, images/fashion/fashion-05.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Model in a red and white plaid suit with an open jacket on the runway" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="fashion-06.jpg"><img src="images/fashion/fashion-06.jpg" srcset="images/thumbs/fashion/fashion-06.jpg 800w, images/fashion/fashion-06.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Model in a taupe knit top and long skirt walking the runway" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-    </div>
-    <div class="gallery gallery--extra" id="more-fashion" data-category="fashion" hidden></div>
-    <div class="view-more-wrap" data-for="fashion" hidden>
-      <button type="button" class="btn btn--ghost view-more" aria-expanded="false" aria-controls="more-fashion">View more fashion</button>
-    </div>
-
-    <div class="category-heading" id="event">
-      <h2>Event</h2>
-      <span>Festivals &amp; live coverage</span>
-      <a class="category-heading__all" href="event.html">See all &rarr;</a>
-    </div>
-    <div class="gallery">
-      <figure class="gallery-item" data-placeholder="event-01.jpg"><img src="images/event/event-01.jpg" srcset="images/thumbs/event/event-01.jpg 800w, images/event/event-01.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Band posed together on stage beside a guitar amp" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="event-02.jpg"><img src="images/event/event-02.jpg" srcset="images/thumbs/event/event-02.jpg 800w, images/event/event-02.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Black and white photo of a singer with long locs performing" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="event-03.jpg"><img src="images/event/event-03.jpg" srcset="images/thumbs/event/event-03.jpg 800w, images/event/event-03.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="DJ wearing headphones with eyes closed in a dimly lit venue" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="event-04.jpg"><img src="images/event/event-04.jpg" srcset="images/thumbs/event/event-04.jpg 800w, images/event/event-04.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Guitarists performing on a lit stage in front of a crowd" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="event-05.jpg"><img src="images/event/event-05.jpg" srcset="images/thumbs/event/event-05.jpg 800w, images/event/event-05.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Bearded man in sunglasses standing in a dark venue" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="event-06.jpg"><img src="images/event/event-06.jpg" srcset="images/thumbs/event/event-06.jpg 800w, images/event/event-06.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Vocalist with long locs singing into a microphone on stage" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-    </div>
-    <div class="gallery gallery--extra" id="more-event" data-category="event" hidden></div>
-    <div class="view-more-wrap" data-for="event" hidden>
-      <button type="button" class="btn btn--ghost view-more" aria-expanded="false" aria-controls="more-event">View more event</button>
-    </div>
-
-    <div class="category-heading" id="maternity">
-      <h2>Maternity</h2>
-      <span>Expecting &amp; bump sessions</span>
-      <a class="category-heading__all" href="maternity.html">See all &rarr;</a>
-    </div>
-    <div class="gallery">
-      <figure class="gallery-item" data-placeholder="maternity-01.jpg"><img src="images/maternity/maternity-01.jpg" srcset="images/thumbs/maternity/maternity-01.jpg 800w, images/maternity/maternity-01.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Blue painted handprints on an expecting mother's belly" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="maternity-02.jpg"><img src="images/maternity/maternity-02.jpg" srcset="images/thumbs/maternity/maternity-02.jpg 800w, images/maternity/maternity-02.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Child and parents adding blue paint handprints to a baby bump" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="maternity-03.jpg"><img src="images/maternity/maternity-03.jpg" srcset="images/thumbs/maternity/maternity-03.jpg 800w, images/maternity/maternity-03.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Hands covered in blue paint resting on a pregnant belly" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="maternity-04.jpg"><img src="images/maternity/maternity-04.jpg" srcset="images/thumbs/maternity/maternity-04.jpg 800w, images/maternity/maternity-04.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Partner's hands cradling a baby bump" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="maternity-05.jpg"><img src="images/maternity/maternity-05.jpg" srcset="images/thumbs/maternity/maternity-05.jpg 800w, images/maternity/maternity-05.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Hands forming a heart over a baby bump" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="maternity-06.jpg"><img src="images/maternity/maternity-06.jpg" srcset="images/thumbs/maternity/maternity-06.jpg 800w, images/maternity/maternity-06.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Man kissing his pregnant partner's belly" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-    </div>
-    <div class="gallery gallery--extra" id="more-maternity" data-category="maternity" hidden></div>
-    <div class="view-more-wrap" data-for="maternity" hidden>
-      <button type="button" class="btn btn--ghost view-more" aria-expanded="false" aria-controls="more-maternity">View more maternity</button>
-    </div>
-
-    <div class="category-heading" id="sports">
-      <h2>Sports</h2>
-      <span>Athlete portraits &amp; game day</span>
-      <a class="category-heading__all" href="sports.html">See all &rarr;</a>
-    </div>
-    <div class="gallery">
-      <figure class="gallery-item" data-placeholder="sports-01.jpg"><img src="images/sports/sports-01.jpg" srcset="images/thumbs/sports/sports-01.jpg 800w, images/sports/sports-01.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Football player in a red visor helmet cradling the ball, shot from a low angle" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="sports-02.jpg"><img src="images/sports/sports-02.jpg" srcset="images/thumbs/sports/sports-02.jpg 800w, images/sports/sports-02.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Soccer player in a black number 13 jersey holding a ball outdoors" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="sports-03.jpg"><img src="images/sports/sports-03.jpg" srcset="images/thumbs/sports/sports-03.jpg 800w, images/sports/sports-03.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Football player in a number 22 jersey holding the ball overhead" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="sports-04.jpg"><img src="images/sports/sports-04.jpg" srcset="images/thumbs/sports/sports-04.jpg 800w, images/sports/sports-04.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Soccer player in a number 13 jersey balancing a ball on his shoulder" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="sports-05.jpg"><img src="images/sports/sports-05.jpg" srcset="images/thumbs/sports/sports-05.jpg 800w, images/sports/sports-05.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Football player covering his helmet with skull-print gloves" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-      <figure class="gallery-item" data-placeholder="sports-06.jpg"><img src="images/sports/sports-06.jpg" srcset="images/thumbs/sports/sports-06.jpg 800w, images/sports/sports-06.jpg 1600w" sizes="(max-width: 720px) 50vw, 33vw" alt="Soccer player in a black kit holding a ball with both hands" loading="lazy" onerror="this.closest('.gallery-item').classList.add('is-missing')" /></figure>
-    </div>
-    <div class="gallery gallery--extra" id="more-sports" data-category="sports" hidden></div>
-    <div class="view-more-wrap" data-for="sports" hidden>
-      <button type="button" class="btn btn--ghost view-more" aria-expanded="false" aria-controls="more-sports">View more sports</button>
-    </div>
-
   </section>
 
   <section class="section promo-section">
@@ -253,6 +193,7 @@
       <a href="mini-sessions.html">Mini sessions</a>
       <a href="press.html">Press kit</a>
       <a href="privacy.html">Privacy &amp; terms</a>
+      <a href="cue/" class="nav-cta">For Photographers</a>
     </div>
   </footer>
 
