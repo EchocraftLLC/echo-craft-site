@@ -1,0 +1,103 @@
+{
+  "portrait": {
+    "title": "Portrait Photographer in the Lehigh Valley, PA — Echocraft",
+    "description": "Portrait sessions in Easton, Bethlehem, Allentown, and across the Lehigh Valley for individuals, couples, graduates, and creatives. Starting at $250.",
+    "heading": "Lehigh Valley portrait photographer",
+    "sections": [
+      ["What a portrait session includes", "Portrait sessions start at $250. You get about 45 minutes at one location, 20 edited, high-resolution images, and a private Pixieset gallery for easy downloads. They suit individuals, couples, graduates, and creatives."],
+      ["Where we can shoot", "I photograph portraits in Easton, Bethlehem, Allentown, and the rest of the Lehigh Valley. Downtown streets, the riverfront, and local parks all work well, and I can help you pick a spot that fits your style and the season."]
+    ],
+    "links": [["family.html", "Family sessions"], ["branding.html", "Business and branding photos"], ["prep-guide.html", "What to wear"]],
+    "questions": [
+      ["What should I wear?", "Solid colors and simple patterns tend to photograph best, and layers give us options to work with."],
+      ["When will I get my photos?", "Portrait sessions are delivered within 2–3 weeks through a private online gallery."]
+    ]
+  },
+  "maternity": {
+    "title": "Maternity Photographer in the Lehigh Valley, PA — Echocraft",
+    "description": "Maternity sessions in Easton, Bethlehem, Allentown, and across the Lehigh Valley, with partners and kids welcome. Starting at $300.",
+    "heading": "Lehigh Valley maternity photographer",
+    "sections": [
+      ["What a maternity session includes", "Maternity sessions start at $300. You get about 60 minutes, studio-style or on location, with 25 edited, high-resolution images in a private Pixieset gallery. Partners and kids are welcome."],
+      ["When to book", "The best timing is usually 28–36 weeks. A 50% retainer secures your date, so it helps to reach out early."]
+    ],
+    "links": [["family.html", "Family sessions"], ["prep-guide.html", "How to prepare"]],
+    "questions": [
+      ["Can my partner and children be in the photos?", "Yes. Bump sessions are planned with partners and kids in mind."],
+      ["What if I need to reschedule?", "You can reschedule once at no charge with at least 48 hours’ notice, and your retainer carries over to the new date."]
+    ]
+  },
+  "event": {
+    "title": "Event Photographer in the Lehigh Valley, PA — Echocraft",
+    "description": "Festival, concert, launch, and fashion show photography in Allentown, Bethlehem, Easton, and across Pennsylvania. $150 per hour, two-hour minimum.",
+    "heading": "Lehigh Valley event photographer",
+    "sections": [
+      ["What event coverage includes", "Event coverage is $150 per hour with a two-hour minimum. A small preview set is usually ready within a few days, and edited highlights follow in 1–2 weeks in a private gallery for you and your team."],
+      ["Local event experience", "I have been house media through ArtsQuest for Musikfest, Reggaefest, Plant Bingo, Soccerfest, and many concerts. I cover events in Allentown, Bethlehem, and Easton, and travel across Pennsylvania."]
+    ],
+    "links": [["press.html", "Press and media kit"], ["fashion.html", "Fashion and runway"]],
+    "questions": [
+      ["What kinds of events do you cover?", "Festivals, concerts, launches, and fashion shows, including performers, crowds, sponsors, and backstage."],
+      ["What do you need from me for a quote?", "The date, venue, expected hours, and what you need the photos for."]
+    ]
+  },
+  "fashion": {
+    "title": "Fashion & Runway Photographer in Pennsylvania — Echocraft",
+    "description": "Runway coverage, editorial work, and styled shoots by a fashion photographer based near Easton, Allentown, and Bethlehem, PA. Quoted by project.",
+    "heading": "Fashion and runway photographer",
+    "sections": [
+      ["How fashion projects work", "Fashion and editorial work is quoted by project, based on shoot length, looks, and usage. It includes a planning call before the shoot, retouched final images, and a delivery date agreed in writing."],
+      ["Who it is for", "I work with brands, designers, models, and shows. I have covered Runway 7 Fashion Week, and I am based near Easton, Allentown, and Bethlehem and travel for shoots."]
+    ],
+    "links": [["event.html", "Event coverage"], ["press.html", "Press and media kit"]],
+    "questions": [
+      ["How long does delivery take?", "It depends on the project, and we agree on a delivery date when you book."]
+    ]
+  },
+  "sports": {
+    "title": "Sports Photographer in the Lehigh Valley, PA — Echocraft",
+    "description": "Athlete portraits, team media days, and game-day photography for football, soccer, basketball, and more in Easton, Bethlehem, Allentown, and the Lehigh Valley.",
+    "heading": "Lehigh Valley sports photographer",
+    "sections": [
+      ["What I cover", "I photograph athlete portraits, team media days, and game-day action for football, soccer, basketball, and more. The gallery above includes courtside photos from Lafayette Leopards basketball games."],
+      ["How to book", "Tell me the sport, date, and location, and I will get back to you about coverage. I am based near Easton, Allentown, and Bethlehem and travel across Pennsylvania."]
+    ],
+    "links": [["portrait.html", "Portrait sessions"], ["event.html", "Event coverage"]],
+    "questions": []
+  },
+  "family": {
+    "title": "Family Photographer in the Lehigh Valley, PA — Echocraft",
+    "description": "Relaxed, candid family photo sessions in Easton, Bethlehem, Allentown, and across the Lehigh Valley. About 60 minutes and 30 edited images, starting at $300.",
+    "heading": "Lehigh Valley family photographer",
+    "intro": "Relaxed, candid sessions for families, kids, and couples, with room for more than one generation.",
+    "photos": ["portrait-05", "portrait-10", "portrait-03", "portrait-08", "portrait-04", "portrait-12"],
+    "sections": [
+      ["What a family session includes", "Family and lifestyle sessions start at $300. You get about 60 minutes at one location, 30 edited, high-resolution images, and a private Pixieset gallery you can share with relatives."],
+      ["Where we can shoot", "I photograph families in Easton, Bethlehem, Allentown, and across the Lehigh Valley. Parks, downtown streets, and the riverfront are all easy backdrops, and I can help you choose."]
+    ],
+    "links": [["mini-sessions.html", "Mini sessions"], ["maternity.html", "Maternity sessions"], ["prep-guide.html", "Tips for families and kids"]],
+    "quote": ["You created an environment that was loving, fun, and deeply connecting, and that made all the difference. Our family felt comfortable, present, and genuinely together, and it shows in every image.", "Lilly, John, and Gray"],
+    "questions": [
+      ["Can grandparents join?", "Yes. Family sessions work well for multiple generations."],
+      ["When will we get our photos?", "Family sessions are delivered within 2–3 weeks."]
+    ],
+    "cta": "Book a family session"
+  },
+  "branding": {
+    "title": "Headshot & Branding Photographer in the Lehigh Valley, PA — Echocraft",
+    "description": "Headshots, team photos, and brand photography in Easton, Bethlehem, Allentown, and across the Lehigh Valley. $250 for 15 edited images, sized for web and print.",
+    "heading": "Lehigh Valley headshot and branding photographer",
+    "intro": "Headshots and brand photos for your website and socials, for one person or a whole team.",
+    "photos": ["portrait-02", "portrait-15", "portrait-13"],
+    "sections": [
+      ["What a branding session includes", "Business and branding sessions are $250, plus $50 per additional person. You get about 45–60 minutes, 15 edited images sized for web and print, and a private Pixieset gallery. Price may vary based on location."],
+      ["Where we can shoot", "I photograph business owners and teams in Easton, Bethlehem, Allentown, and across the Lehigh Valley. Bethlehem’s historic downtown and the SteelStacks area suit branding sessions especially well. Some locations need permission, and I will help sort that out."]
+    ],
+    "links": [["portrait.html", "Portrait sessions"], ["event.html", "Event coverage"], ["prep-guide.html", "How to prepare"]],
+    "quote": ["They’ve photographed so many of our events at The Cozy Corner, along with our team photos and headshots. I wanted our photos to feel warm, welcoming, and true to who we are, and they really delivered.", "The Cozy Corner Counseling"],
+    "questions": [
+      ["Can you photograph a whole team?", "Yes. You can add people any time for $50 each."]
+    ],
+    "cta": "Book a branding session"
+  }
+}
