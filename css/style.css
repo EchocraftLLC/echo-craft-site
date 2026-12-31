@@ -1006,8 +1006,8 @@ input, textarea, select { font: inherit; color: inherit; }
 /* Home: one large photo per kind of work */
 .home-heading { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; margin-bottom: 1.6rem; }
 .work-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-.work-tile { position: relative; grid-column: span 2; height: clamp(320px, 39vw, 580px); overflow: hidden; color: #fff; text-decoration: none; background: var(--color-bg-alt); }
-.work-tile:nth-child(n + 4) { grid-column: span 3; height: clamp(260px, 31vw, 460px); }
+.work-tile { position: relative; grid-column: span 3; height: clamp(260px, 31vw, 460px); overflow: hidden; color: #fff; text-decoration: none; background: var(--color-bg-alt); }
+.work-tile:nth-child(n + 3) { grid-column: span 2; height: clamp(320px, 39vw, 580px); }
 .work-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .work-tile:hover img { transform: scale(1.03); }
 .work-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0) 50%); }
@@ -1016,8 +1016,8 @@ input, textarea, select { font: inherit; color: inherit; }
 .work-tile:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 @media (max-width: 720px) {
   .work-tiles { grid-template-columns: 1fr 1fr; }
-  .work-tile, .work-tile:nth-child(n + 4) { grid-column: span 1; height: 56vw; }
-  .work-tile:first-child { grid-column: span 2; height: 84vw; }
+  .work-tile, .work-tile:nth-child(n + 3) { grid-column: span 1; height: 56vw; }
+  .work-tile:first-child { grid-column: span 2; height: 70vw; }
   .work-tile__text { left: 0.9rem; bottom: 0.75rem; }
   .work-tile:not(:first-child) .work-tile__text > span { display: none; }
 }
