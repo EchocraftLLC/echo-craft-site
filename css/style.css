@@ -1075,6 +1075,7 @@ input, textarea, select { font: inherit; color: inherit; }
   html { scroll-behavior: smooth; }
 }
 @media print { .phone-bar, .hero-pause { display: none !important; } .reveal { opacity: 1; transform: none; } }
+<<<<<<< HEAD
 
 /* Words under the photos on the service pages */
 .hero-location { font-family: var(--font-body); font-weight: 400; }
@@ -1103,3 +1104,6 @@ input, textarea, select { font: inherit; color: inherit; }
 .group-note { max-width: 44rem; margin: 3rem 0 0; color: var(--color-text-muted); font-size: 0.88rem; line-height: 1.6; }
 .portfolio-grid + .portfolio-groups { margin: 3.5rem 0 1.5rem; }
 .portfolio-card__text h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; }
+=======
+.story-link { margin-top: 1.4rem; font-size: 1.1rem; }
+>>>>>>> origin/main
