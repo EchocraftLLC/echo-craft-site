@@ -99,3 +99,12 @@ setting to match.
   event, sports, fashion).
 - Category pages show every photo whole. `FIRST` and `LAST` in `scripts/build_gallery.py` set which
   photos lead a page and which go last; new uploads land in between.
+
+## Changing colors
+`js/mood.js` gives the page the color of the section being read, with a dust effect as it changes, and adds
+the Warm / Golden hour / Dark buttons to the menu. The colors are at the end of `css/style.css`.
+- Put `data-mood="cream"`, `coral`, `gold` or `night` on a section to choose its color. Pages that name
+  none start on cream and take turns.
+- The admin page's background sets cream in the Warm theme. Its text and button colors carry into coral
+  and gold too. Golden hour and Dark keep their own colors.
+- Visitors who ask their device for less motion get an instant color change with no dust.
