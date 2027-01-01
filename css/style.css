@@ -3,15 +3,15 @@
    ============================================================ */
 :root {
   /* ADMIN:THEME:START */
-  --color-bg: #f5efe8;
-  --color-bg-alt: #ece2d3;
-  --color-surface: #ffffff;
+  --color-bg: #fff7ec;
+  --color-bg-alt: #fbe6cf;
+  --color-surface: #fffdf9;
   --color-text: #201f1d;
-  --color-text-muted: #68645a;
-  --color-accent: #201f1d;
-  --color-on-accent: #f5efe8;
-  --color-taupe: #68645a;
-  --color-accent-soft: rgba(140, 135, 125, 0.16);
+  --color-text-muted: #64564a;
+  --color-accent: #a03a22;
+  --color-on-accent: #fff7ec;
+  --color-taupe: #64564a;
+  --color-accent-soft: rgba(160, 58, 34, 0.12);
   --color-line: rgba(32, 31, 29, 0.14);
 
   --font-display: "Instrument Serif", serif;
@@ -952,8 +952,10 @@ input, textarea, select { font: inherit; color: inherit; }
   color: #fff;
 }
 .site-header.over-hero:not(:has(.site-nav.is-open)) .site-header__logo,
-.gallery-dark .site-header__logo { content: url("../images/logo-icon-light.png"); }
-.gallery-dark .site-footer__logo { content: url("../images/logo-light.png"); }
+html[data-tone="dark"] .site-header__logo,
+html:not([data-look]) .gallery-dark .site-header__logo { content: url("../images/logo-icon-light.png"); }
+html[data-tone="dark"] .site-footer__logo,
+html:not([data-look]) .gallery-dark .site-footer__logo { content: url("../images/logo-light.png"); }
 .site-header.over-hero:not(:has(.site-nav.is-open)) .nav-toggle span,
 .site-header.over-hero:not(:has(.site-nav.is-open)) .nav-toggle span::before,
 .site-header.over-hero:not(:has(.site-nav.is-open)) .nav-toggle span::after { background: #fff; }
@@ -1031,7 +1033,7 @@ input, textarea, select { font: inherit; color: inherit; }
 
 /* Category pages: warm charcoal, and every photo shown whole.
    Each photo grows in step with its own shape, so a row always lines up without cropping. */
-.gallery-dark {
+html:not([data-look]) .gallery-dark {
   --color-bg: #1b1917;
   --color-bg-alt: #26231f;
   --color-surface: #26231f;
@@ -1105,3 +1107,89 @@ input, textarea, select { font: inherit; color: inherit; }
 .portfolio-card__text h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; }
 
 .story-link { margin-top: 1.4rem; font-size: 1.1rem; }
+
+/* ============================================================
+   Changing colors (js/mood.js)
+   The whole page takes on the color of the section being read.
+   data-look is the visitor's choice: warm (default), golden or dark.
+   data-mood is the section: cream, coral, gold or night.
+   Warm + cream is the theme at the top of this file, so the admin page still sets it,
+   and its text and button colors carry into coral and gold.
+   ============================================================ */
+@property --color-bg { syntax: "<color>"; inherits: true; initial-value: #fff7ec; }
+@property --color-bg-alt { syntax: "<color>"; inherits: true; initial-value: #fbe6cf; }
+@property --color-surface { syntax: "<color>"; inherits: true; initial-value: #fffdf9; }
+@property --color-text { syntax: "<color>"; inherits: true; initial-value: #201f1d; }
+@property --color-text-muted { syntax: "<color>"; inherits: true; initial-value: #64564a; }
+@property --color-accent { syntax: "<color>"; inherits: true; initial-value: #a03a22; }
+@property --color-on-accent { syntax: "<color>"; inherits: true; initial-value: #fff7ec; }
+
+html[data-look="warm"][data-mood="coral"] { --color-bg: #ffdfcf; --color-bg-alt: #fccdb6; --color-text-muted: #634b40; }
+html[data-look="warm"][data-mood="gold"] { --color-bg: #fde8b6; --color-bg-alt: #f8d88f; --color-text-muted: #5f4f33; }
+html[data-look="warm"][data-mood="night"] {
+  --color-bg: #2c1a16; --color-bg-alt: #3b251f; --color-surface: #3b251f;
+  --color-text: #fff1e2; --color-text-muted: #dcbfa9; --color-taupe: #dcbfa9;
+  --color-accent: #f6bf6d; --color-on-accent: #2c1a16;
+  --color-accent-soft: rgba(246, 191, 109, 0.18); --color-line: rgba(255, 241, 226, 0.2);
+}
+
+html[data-look="golden"] {
+  --color-bg: #ffe2ae; --color-bg-alt: #fbd08a; --color-surface: #fff3da;
+  --color-text: #33180f; --color-text-muted: #64402a; --color-taupe: #64402a;
+  --color-accent: #84291a; --color-on-accent: #fff3da;
+  --color-accent-soft: rgba(132, 41, 26, 0.13); --color-line: rgba(51, 24, 15, 0.2);
+}
+html[data-look="golden"][data-mood="coral"] { --color-bg: #ffc19b; --color-bg-alt: #f9ab80; --color-text-muted: #5c3424; }
+html[data-look="golden"][data-mood="gold"] { --color-bg: #fbcb6b; --color-bg-alt: #f3b94b; --color-text-muted: #5a3a1c; }
+html[data-look="golden"][data-mood="night"] {
+  --color-bg: #4b1d2a; --color-bg-alt: #5f2a36; --color-surface: #5f2a36;
+  --color-text: #ffeedb; --color-text-muted: #f0c6ae; --color-taupe: #f0c6ae;
+  --color-accent: #ffb765; --color-on-accent: #3a1520;
+  --color-accent-soft: rgba(255, 183, 101, 0.2); --color-line: rgba(255, 238, 219, 0.22);
+}
+
+html[data-look="dark"] {
+  --color-bg: #1b1917; --color-bg-alt: #26231f; --color-surface: #292520;
+  --color-text: #f5efe8; --color-text-muted: #b8b0a4; --color-taupe: #b8b0a4;
+  --color-accent: #f5efe8; --color-on-accent: #201f1d;
+  --color-accent-soft: rgba(245, 239, 232, 0.12); --color-line: rgba(245, 239, 232, 0.16);
+}
+html[data-look="dark"][data-mood="coral"] { --color-bg: #2a1a16; --color-bg-alt: #38241e; --color-surface: #38241e; }
+html[data-look="dark"][data-mood="gold"] { --color-bg: #282010; --color-bg-alt: #362c18; --color-surface: #362c18; }
+html[data-look="dark"][data-mood="night"] { --color-bg: #13100f; --color-bg-alt: #211c1a; --color-surface: #211c1a; }
+
+html[data-tone="dark"] { color-scheme: dark; }
+html[data-tone="dark"] .field-error { color: #ffb4a3; }
+html[data-tone="dark"] .form-banner--error { background: rgba(255, 180, 163, 0.14); color: #ffd0c4; }
+/* The dark logo files have a pale box behind them, so light pages use the clear ones, turned dark */
+html[data-tone="light"] .site-header:not(.over-hero) .site-header__logo,
+html[data-tone="light"] .site-header.over-hero:has(.site-nav.is-open) .site-header__logo { content: url("../images/logo-icon-light.png"); filter: brightness(0.12); }
+html[data-tone="light"] .site-footer__logo { content: url("../images/logo-light.png"); filter: brightness(0.12); }
+html[data-look] .meet, html[data-look] .promo-section { background: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.mood-ready {
+    transition: --color-bg 0.5s ease, --color-bg-alt 0.5s ease, --color-surface 0.5s ease, --color-text 0.35s ease,
+      --color-text-muted 0.35s ease, --color-accent 0.35s ease, --color-on-accent 0.35s ease;
+  }
+  /* links with their own color fade would trail behind the page */
+  .mood-turning .site-nav a, .mood-turning .category-chips a { transition: none; }
+}
+/* The old color, blowing away behind the words and photos */
+.mood-dust { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
+/* Color theme buttons, next to the menu */
+.look-pick { display: flex; align-items: center; }
+.look-pick button { display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: 28px; height: 32px; }
+.look-pick i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; }
+.look-pick [data-pick="warm"] i { background: linear-gradient(135deg, #ffe9d3 50%, #ff9f7f 50%); }
+.look-pick [data-pick="golden"] i { background: linear-gradient(135deg, #ffd166 50%, #e2703a 50%); }
+.look-pick [data-pick="dark"] i { background: #1b1917; }
+.look-pick [aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 3.5px currentColor; }
+.site-header.over-hero:not(:has(.site-nav.is-open)) .look-pick [aria-pressed="true"] i { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55); }
+.look-pick span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 720px) {
+  .look-pick { gap: 1.25rem; }
+  .look-pick button { width: auto; height: 44px; }
+  .look-pick span { position: static; width: auto; height: auto; clip-path: none; font-size: 0.95rem; }
+}
+@media print { .mood-dust, .look-pick { display: none !important; } }
